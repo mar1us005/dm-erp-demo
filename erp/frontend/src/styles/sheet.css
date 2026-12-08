@@ -1,0 +1,150 @@
+/* Foaia */
+.split, .content, .document {
+  height: 100%; background: var(--sheet); border-radius: var(--card-radius);
+}
+.split { overflow: hidden; }
+.split { display: grid; grid-template-columns: 244px minmax(0, 1fr); }
+.split aside { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; padding: 6px; background: var(--sheet); border-right: 1px solid var(--line); }
+.split .content { box-shadow: none; }
+.tree { overflow-y: auto; padding: 8px; }
+.node { display: flex; align-items: center; gap: 2px; width: 100%; min-height: 36px; padding-right: 8px; border-radius: var(--radius); cursor: pointer; user-select: none; }
+.node:hover { background: var(--hover); }
+.node.root { padding-left: 12px; font-weight: 500; }
+.node .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.node .count { color: var(--ink-faint); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.node .twisty { flex: none; width: 22px; min-height: 22px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-soft); font-size: var(--fs-lg); line-height: 1; }
+.node.drop { background: var(--violet-soft); box-shadow: inset 0 0 0 2px var(--violet); color: var(--violet-ink); }
+.node.active { background: var(--violet-soft); color: var(--violet-ink); font-weight: 500; }
+.content { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; padding: 16px 18px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tools input:not(.date-input) { width: 240px; }
+.tools select { width: auto; max-width: 210px; }
+.card { padding: 14px 16px; border-radius: var(--radius); background: var(--sheet-soft); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; }
+.grid .wide { grid-column: 1 / -1; }
+
+/* Registrul: linii, nu chenare */
+.scroll { overflow: auto; }
+.scroll.fill { flex: 1; min-height: 0; }
+.content > .scroll:last-child { flex: 1; min-height: 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+th {
+  position: sticky; top: 0; z-index: 1; background: var(--sheet); color: var(--ink-soft);
+  border-bottom: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 500; white-space: nowrap;
+}
+tbody tr { transition: background 0.12s; }
+tbody tr:hover { background: var(--hover); }
+tr.picked, tr.picked:hover { background: var(--violet-soft); }
+.num { text-align: right; white-space: nowrap; }
+.icon { width: 28px; padding-right: 0; text-align: center; color: var(--ink-soft); }
+.icon.posted, .icon.protected { color: var(--credit); }
+.totals { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line-strong); font-weight: 600; }
+.error { padding: 10px 14px; border-radius: var(--radius); background: var(--error-bg); color: var(--debit); }
+.notice { padding: 10px 14px; border-radius: var(--radius); background: var(--info-soft); color: var(--info); }
+
+/* Arborele: latime reglabila, cautare, „Fara grupa”, punct pentru dosarele din 1C */
+.split { grid-template-columns: var(--aside, 260px) minmax(0, 1fr); }
+.split aside { position: relative; }
+.aside-grip { position: absolute; top: 0; right: -3px; bottom: 0; z-index: 2; width: 6px; cursor: col-resize; }
+.aside-grip:hover { background: var(--violet-soft); }
+.tree-wrap { display: flex; flex-direction: column; min-height: 0; }
+.tree-wrap .tree { flex: 1; min-height: 0; }
+.tree-search { display: flex; align-items: center; gap: 6px; padding: 6px 8px 2px; }
+.tree-search input { flex: 1; min-width: 0; min-height: 32px; font-size: var(--fs-md); }
+.tree-search .link { flex: none; font-size: var(--fs-sm); }
+.tree-none { padding: 8px 12px; font-size: var(--fs-sm); }
+.node.top { font-weight: 500; }
+.node.extra { padding-left: 12px; color: var(--ink-soft); }
+.node .count.warn { color: var(--warn); font-style: normal; }
+.dot { flex: none; width: 7px; height: 7px; margin: 0 6px; border-radius: 50%; }
+.dot.ok { background: var(--credit); }
+.dot.sync { background: var(--violet); }
+
+/* Antet de coloana sortabil */
+th.sortable { padding: 0; }
+th.sortable > button { display: inline-flex; align-items: center; gap: 4px; width: 100%; min-height: 0; padding: 10px 12px; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+th.sortable.num > button { justify-content: flex-end; }
+th.sortable > button:hover { color: var(--ink); background: var(--hover); }
+.sort-mark { min-width: 10px; color: var(--violet); }
+.grid-list { width: 100%; margin-bottom: 12px; }
+.grid-list input { max-width: 220px; }
+.grid-list td.num input { max-width: 90px; text-align: right; }
+.grid-list .arrow { width: 30px; min-height: 30px; padding: 0; }
+
+/* Liste cu randuri curate: un singur buton pe rand, restul la clic dreapta */
+.row-list { outline: none; }
+.row-list tbody tr[data-row] { cursor: default; }
+.row-list:focus-visible tr.picked { box-shadow: inset 3px 0 0 var(--violet); }
+th.more-cell, td.more-cell { width: 40px; padding: 0 6px; text-align: right; }
+button.more { width: 28px; min-height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-faint); font-size: var(--fs-lg); line-height: 1; cursor: pointer; }
+tr:hover button.more, tr.picked button.more, button.more:focus-visible { color: var(--ink); }
+button.more:hover { background: var(--hover); }
+input.inline-edit { width: 100%; max-width: 360px; min-height: 28px; padding: 2px 8px; }
+[data-inline] { cursor: text; }
+.list-split { display: flex; flex: 1; min-height: 0; }
+.list-split > .scroll { flex: 1; min-width: 0; }
+.row-detail { flex: none; width: 280px; overflow: auto; padding: 14px 16px; border-left: 1px solid var(--line); }
+.row-detail h3 { margin: 0 0 2px; font-size: var(--fs-lg); }
+.row-detail > p { margin: 0 0 12px; }
+.row-detail dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 0 14px; font-size: var(--fs-md); }
+.row-detail dt { color: var(--ink-faint); }
+.row-detail dd { margin: 0; overflow-wrap: anywhere; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 900px) {
+  .list-split { flex-direction: column; }
+  .row-detail { width: auto !important; max-height: 40%; border-left: 0; border-top: 1px solid var(--line); }
+  .detail-grip { display: none; }
+}
+.row-detail { position: relative; }
+.detail-grip { position: absolute; top: 0; bottom: 0; left: -3px; width: 6px; cursor: col-resize; }
+.detail-grip:hover { background: var(--violet-soft); }
+/* Butonul „⋯” ramane la marginea dreapta si cand tabelul se deruleaza pe latime */
+.row-list th.more-cell, .row-list td.more-cell { position: sticky; right: 0; background: var(--sheet); }
+.row-list th.more-cell { z-index: 2; }
+.row-list tr:hover td.more-cell, .row-list tr.picked td.more-cell { background: inherit; }
+:root[data-zebra="on"] .row-list tbody tr:nth-child(even) td.more-cell { background: inherit; }
+.bulk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius); background: var(--violet-soft); color: var(--violet-ink); font-size: var(--fs-md); }
+.bulk-bar b { margin-right: 6px; }
+.undo-toast { position: absolute; left: 50%; bottom: 54px; z-index: 5; display: flex; align-items: center; gap: 14px; transform: translateX(-50%); padding: 10px 16px; border-radius: var(--radius); background: var(--ink); color: var(--sheet); font-size: var(--fs-md); box-shadow: 0 6px 24px rgba(20, 20, 22, 0.25); }
+.undo-toast button.link { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.content.full:has(> .undo-toast) { position: relative; }
+.keys-hint { margin-left: auto; font-size: var(--fs-sm); font-weight: 400; }
+mark { padding: 0 1px; border-radius: 3px; background: var(--violet-soft); color: inherit; }
+input.inline-edit.short { max-width: 90px; text-align: right; }
+td.empty-row { padding: 28px 12px; text-align: center; }
+
+/* Jurnalul de documente */
+.journal-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.journal .tools input.item-search { max-width: 170px; }
+tr.fresh td:first-child { box-shadow: inset 3px 0 0 var(--violet); }
+.linked { margin-left: 6px; color: var(--ink-faint); }
+.type-total { white-space: nowrap; }
+.preview-lines { width: 100%; margin: 0 0 12px; font-size: var(--fs-sm); }
+.preview-lines th, .preview-lines td { padding: 5px 6px; }
+
+/* Rapoarte */
+tfoot td { position: sticky; bottom: 0; padding: 10px 12px; border-top: 1px solid var(--line-strong); background: var(--sheet); font-weight: 600; }
+/* Barele pe luni din rapoarte (Report.jsx → Bars): putine coloane late, cifra deasupra. */
+.month-bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-bottom: 10px; padding: 8px 4px 0; overflow-x: auto; }
+.month-col { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 64px; height: 100%; font-size: var(--fs-xs); }
+.month-col .month-bar { width: 100%; max-width: 56px; border-radius: 4px 4px 0 0; background: var(--violet); }
+.month-col .month-bar.negative { background: var(--debit); }
+.bar-value { color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar-label { color: var(--ink-faint); white-space: nowrap; }
+
+/* Stare si sarcini */
+.service-status { overflow: auto; }
+.service-status h3 { margin: 6px 0; font-size: var(--fs-base); }
+/* Tabelele se vad intregi, unul sub altul; pagina se deruleaza, nu fiecare tabel in parte. */
+.service-status .whole { display: flex; flex-direction: column; flex: none; }
+.service-status .whole .scroll { max-height: none; overflow: visible; }
+.service-status .history-head { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.service-status .system-checks { margin: 10px 0 4px; }
+.service-status .system-checks > p { margin: 4px 0 8px; }
+button.alert-card.as-button { min-height: 0; align-content: space-between; text-align: left; white-space: normal; cursor: pointer; font: inherit; color: inherit; }
+button.alert-card.as-button:disabled { cursor: default; opacity: 1; }
+button.alert-card.as-button:hover:not(:disabled) { border-color: var(--violet); }
+.rate-note { margin-left: 6px; font-size: var(--fs-xs); font-weight: 500; }
+/* Pe telefon, cate doua cartonase pe rand: cele sase nu mai umplu tot ecranul inaintea tabelelor. */
+.service-status .alert-cards { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }

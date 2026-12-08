@@ -1,0 +1,63 @@
+/* DM: carduri albe rotunjite pe un fundal gri deschis, butoane-pastila, grafit si un singur violet.
+   Cifrele mari sunt subtiri, moneda gri. Tema intunecata, contrastul si accentele sunt in themes.css. */
+/* Praguri de ecran (nu pot fi variabile in @media): 400px telefon mic, 760px telefon, 900px ecran ingust,
+   1100px+ ecran lat, 1280px cifrele cheie pe un rand. Altele nu se adauga. */
+:root {
+  --page: #e9ebef;
+  --desk: #f6f7f9;
+  --sheet: #ffffff;
+  --sheet-soft: #f6f7f9;
+  --hover: #f1f2f4;
+  --ink: #141416;
+  --ink-soft: #6b6f78;
+  --ink-faint: #a3a6ad;
+  --line: #eef0f2;
+  --line-strong: #e3e5e9;
+  --band: #ffffff;
+  --band-ink: #141416;
+  --band-soft: #6b6f78;
+  --brand: #141416;
+  --brand-dark: #2b2b30;
+  --violet: #6e4aff;
+  --violet-soft: #eeeaff;
+  --violet-ink: #4b2fd1;
+  --chart: #6e4aff;
+  --stamp: #6e4aff;
+  --stamp-soft: #eeeaff;
+  --debit: #c4282d;
+  --debit-soft: #fdecec;
+  --credit: #1f7a46;
+  --credit-soft: #e5f5ec;
+  --warn: #9a5b00;
+  --warn-soft: #fff3dc;
+  /* Chenarele cartonaselor de stare, textul pe culoarea de accent, rosul apasat. */
+  --credit-line: #bfe3cd;
+  --warn-line: #f0d9a8;
+  --debit-strong: #a71f24;
+  --on-accent: #ffffff;
+  --on-accent-soft: #d4c8ff;
+  --on-accent-title: #e2daff;
+  --info: #4b2fd1;
+  --info-soft: #eeeaff;
+  --error-bg: #fdecec;
+  --focus: #6e4aff;
+  /* Scara de text: 8 trepte. Orice marime noua se alege de aici. */
+  --fs-xs: 11.5px;   /* etichete de axe, note foarte mici */
+  --fs-sm: 12.5px;   /* note, etichete de camp, pastile */
+  --fs-md: 13.5px;   /* text in tabele dense, butoane mici */
+  --fs-base: 14.5px; /* textul obisnuit */
+  --fs-lg: 16px;     /* subtitluri, titluri de cartonas */
+  --fs-xl: 20px;     /* titluri de sectiune */
+  --fs-2xl: 26px;    /* cifre cheie */
+  --fs-3xl: 32px;    /* titlul paginii, sumele mari */
+  /* Rotunjiri: 3 marimi si pastila. */
+  --r-sm: 8px;       /* campuri mici, pastile de stare, etichete */
+  --radius: 14px;    /* campuri, butoane, cartonase mici */
+  --card-radius: 22px; /* cartonasele si ferestrele */
+  --r-pill: 999px;
+  --shadow: none;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}

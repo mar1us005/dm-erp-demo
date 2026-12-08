@@ -1,0 +1,45 @@
+<style>
+  /* Formele firmei (oferta, contul de plata): stilul „linia rosie” cu circuit discret in colturi. */
+  @page { size: A4; margin: 0; }
+  :root { --ink: #2b2a29; --muted: #77736e; --red: #e31e24; --rose: #fdf0f0; --line: #e9e4df; --soft: #f7f5f3; }
+  * { box-sizing: border-box; }
+  html { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { position: relative; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 15mm 16mm 14mm; color: var(--ink);
+    font: 9.6pt/1.42 Arial, Helvetica, sans-serif; background: #fff; }
+  b, strong { font-weight: 700; }
+  .circuit { position: absolute; width: 62mm; height: 62mm; z-index: 0; pointer-events: none; opacity: .15;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23e31e24' stroke-width='1.2' stroke-linecap='round'><path d='M10 20h30l10 10h30'/><path d='M20 60h20l12-12h28l10 10h20'/><path d='M60 90v-14l10-10h40'/><path d='M30 110V84l14-14'/><path d='M90 10v20l10 10'/></g><g fill='%23e31e24'><circle cx='10' cy='20' r='2.6'/><circle cx='80' cy='30' r='2.6'/><circle cx='20' cy='60' r='2.6'/><circle cx='110' cy='58' r='2.6'/><circle cx='60' cy='90' r='2.6'/><circle cx='30' cy='110' r='2.6'/><circle cx='100' cy='40' r='2.6'/></g></svg>");
+    background-size: 31mm 31mm; }
+  .circuit.top { right: 0; top: 0; -webkit-mask-image: radial-gradient(circle at 100% 0, #000 28%, transparent 70%); mask-image: radial-gradient(circle at 100% 0, #000 28%, transparent 70%); }
+  .circuit.bottom { left: 0; bottom: 0; -webkit-mask-image: radial-gradient(circle at 0 100%, #000 28%, transparent 70%); mask-image: radial-gradient(circle at 0 100%, #000 28%, transparent 70%); }
+  .page { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 268mm; }
+  .draft { margin: 0 0 4mm; padding: 1.6mm 3mm; border: 1pt solid var(--red); border-radius: 2mm; color: var(--red); font-weight: 700; text-align: center; }
+  .logo { display: block; max-width: 62mm; max-height: 17mm; object-fit: contain; object-position: left center; }
+  .logo-text { font-size: 20pt; font-weight: 300; letter-spacing: .5pt; }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .c { text-align: center; }
+  .red-line { border-left: 2pt solid var(--red); padding-left: 3.4mm; }
+  .panel { background: var(--rose); border-radius: 0 3mm 3mm 0; padding: 2.6mm 3.6mm; }
+  .muted { color: var(--muted); }
+  table.lines { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .lines thead { display: table-header-group; }
+  .lines tr { break-inside: avoid; }
+  .lines th { white-space: nowrap; background: var(--ink); color: #fff; font-size: 8.6pt; font-weight: 700; padding: 2.4mm 2.2mm; text-align: left; vertical-align: middle; }
+  .lines th:first-child { border-radius: 2mm 0 0 2mm; }
+  .lines th:last-child { border-radius: 0 2mm 2mm 0; }
+  .lines th.num { text-align: right; }
+  .lines th.c { text-align: center; }
+  .lines th i { display: block; font-style: normal; font-weight: 400; font-size: 7.4pt; color: #cfcac4; }
+  .lines td { padding: 2.3mm 2.2mm; border-bottom: .6pt solid var(--line); vertical-align: middle; }
+  .doc-footer { margin-top: 6mm; padding-top: 2mm; border-top: .6pt solid var(--line); font-size: 8.6pt; color: #444; white-space: pre-line; }
+  .note { margin-top: 4mm; font-size: 9pt; }
+  .signline { display: inline-block; width: 38mm; border-bottom: .8pt solid var(--ink); margin: 0 3mm; vertical-align: -1mm; }
+  /* La tipar foaia nu are inaltime fixa: o oferta scurta ramane pe o singura pagina, una lunga curge pe mai multe.
+     Circuitul sta in colturile fiecarei pagini. */
+  @media print {
+    body { min-height: 0; padding: 14mm 16mm 12mm; }
+    .page { min-height: 0; }
+    .circuit { position: fixed; }
+  }
+  table.lines .code { width: 1%; white-space: nowrap; color: var(--muted, #6b6b75); font-variant-numeric: tabular-nums; }
+</style>

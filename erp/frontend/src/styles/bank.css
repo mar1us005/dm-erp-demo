@@ -1,0 +1,93 @@
+/* Banca: jurnalul pe zile, cardurile conturilor, extrasul, regulile contabile. */
+.bank-journal .state.warn { margin-left: 6px; }
+
+.bank-hub { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.bank-hub > .doc-tabs { padding: 0 16px; }
+
+/* Conturi și solduri: carduri pe grupe, ca în maib business. */
+.bank-accounts .account-group { margin-top: 14px; }
+.bank-accounts .account-group h3 { font-size: 0.95rem; margin: 0 0 8px; }
+.bank-accounts .account-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.account-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: var(--sheet); color: var(--ink); }
+.account-card.main { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet) inset; }
+.account-card header { display: flex; gap: 10px; align-items: flex-start; }
+.account-card header > div { flex: 1; min-width: 0; }
+.account-card header strong { display: block; }
+.account-card .currency-badge { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 0.72rem; font-weight: 600; background: color-mix(in srgb, var(--violet) 14%, transparent); color: var(--ink); }
+.account-card .currency-badge.c-usd { background: color-mix(in srgb, #1f9d63 18%, transparent); }
+.account-card .currency-badge.c-eur { background: color-mix(in srgb, #2f6fd6 18%, transparent); }
+.account-card .account-balance { font-size: 1.35rem; font-weight: 600; margin: 10px 0 2px; font-variant-numeric: tabular-nums; }
+.account-card .account-balance small { font-size: 0.8rem; font-weight: 400; }
+.account-card dl { margin: 10px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.account-card dl dt { font-size: 0.75rem; color: var(--ink-soft, inherit); }
+.account-card dl dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.account-card .state { margin-left: 6px; }
+.bank-accounts .maib-access { margin-top: 18px; }
+.bank-accounts .maib-access summary { cursor: pointer; }
+
+/* Jurnal bancă pe tranzacții: linia zilei cu soldurile maib, DM și 1C; fișa tranzacției. */
+.bank-journal tr.muted td { opacity: 0.55; }
+.bank-journal td .tag.tiny { margin-left: 6px; }
+.dialog.bank-card { width: min(720px, 96vw); }
+.bank-card-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 18px; margin: 0 0 14px; }
+.bank-card-facts .wide { grid-column: 1 / -1; }
+.bank-card-facts dt { font-size: 0.75rem; color: var(--ink-soft, inherit); }
+.bank-card-facts dd { margin: 2px 0 0; font-weight: 500; overflow-wrap: anywhere; text-align: left; }
+.bank-card-edit { border-top: 1px solid var(--line); padding-top: 12px; }
+.sync-row { padding: 4px 0; font-size: 0.9rem; }
+
+/* Reguli contabile: formularul pe două părți (Când / Atunci) și ce ar prinde regula. */
+.dialog.bank-rule { width: min(820px, 96vw); }
+.rule-form h3, .rule-preview h3 { font-size: 0.9rem; margin: 14px 0 6px; }
+.rule-preview { border-top: 1px solid var(--line); margin-top: 12px; max-height: calc(30 * var(--vh)); overflow: auto; }
+.bank-history { margin-top: 10px; }
+.bank-history summary { cursor: pointer; font-size: 0.85rem; }
+
+.bank-rules td .link + .link { margin-left: 12px; }
+
+/* Jurnal bancă: cardurile conturilor sus, ca butoane de filtrare. */
+.bank-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.bank-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px 12px 10px 14px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); color: var(--ink); cursor: pointer; }
+.bank-card:hover { border-color: var(--violet); }
+.bank-card.picked { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet) inset; }
+.bank-card .dot { position: absolute; top: 10px; right: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--credit); }
+.bank-card .dot.warn { background: var(--warn); }
+.bank-card .dot.danger { background: var(--debit); }
+.bank-card-name { font-size: 0.82rem; }
+.bank-card-name .tag { margin-left: 6px; }
+.bank-card-balance { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.bank-card-balance small { font-size: 0.75rem; font-weight: 400; }
+.bank-card-todo { display: flex; flex-wrap: wrap; gap: 4px; min-height: 1.3em; }
+.bank-journal .tools button.active { box-shadow: 0 0 0 1px var(--violet) inset; }
+.bank-history-title { font-size: 0.95rem; margin: 6px 0; }
+.dialog.bank-register { width: min(860px, 96vw); }
+.warn-text { color: var(--warn); }
+
+/* Jurnal bancă pe zile, extrasul ca în 1C, fereastra de înregistrare și extrasul de tipărit. */
+.bank-days-table tbody tr { cursor: pointer; }
+.bank-days-table td .state + .state, .bank-days-table td .state + .link { margin-left: 6px; }
+.bank-card-balance.negative { color: var(--debit); }
+.dialog.bank-statement { width: min(1180px, 97vw); }
+.statement-table td { vertical-align: top; }
+.statement-table tbody tr { cursor: pointer; }
+.statement-table tr.only-1c td { background: var(--warn-soft); }
+.statement-table td .state + .state { margin-left: 4px; }
+.statement-balances { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.88rem; }
+.register-where { display: flex; gap: 6px; }
+.register-summary { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 8px 2px 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.register-group { margin-top: 10px; }
+.register-group header { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px; }
+.register-day { display: grid; grid-template-columns: 22px 90px 130px 130px 1fr; gap: 10px; align-items: center; padding: 6px 4px; border-radius: var(--r-sm); cursor: pointer; }
+.register-day:hover { background: var(--hover, rgba(0,0,0,0.04)); }
+.register-day.on { background: color-mix(in srgb, var(--violet) 7%, transparent); }
+.register-state { display: flex; gap: 6px; flex-wrap: wrap; }
+.register-empty { padding: 24px 4px; text-align: center; }
+.dialog.bank-print { width: min(980px, 97vw); }
+.bank-print-frame { width: 100%; height: calc(70 * var(--vh)); border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; }
+.register-where .where { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: var(--r-pill); padding: 6px 14px; }
+.register-where .where.on { background: var(--violet); border-color: var(--violet); color: var(--on-accent); }
+
+/* Trecerea pe DM: ziua de trecere si soldurile initiale. */
+.cutover h2 { margin: 18px 0 6px; font-size: 1rem; }
+.cutover .scroll { flex: none; max-height: calc(40 * var(--vh)); }

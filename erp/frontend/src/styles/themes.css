@@ -1,0 +1,188 @@
+/* Setarile de afisare (Fisier → Setari afisare). Fiecare se pune ca atribut pe <html>:
+   data-theme, data-accent, data-density, data-toolbar, data-buttons, data-motion, data-font.
+   Marimea interfetei: variabila --zoom, aplicata pe #root; --vh (1% din ecran) e impartit la ea, ca aplicatia
+   sa umple exact ecranul la orice marime. */
+:root { --vh: calc(1vh / var(--zoom, 1)); }
+#root { zoom: var(--zoom, 1); height: calc(100 * var(--vh)); }
+
+/* Culorile comune care lipseau din tema luminoasa: suprafata puternica (butoane principale, file active),
+   panoul inchis de pe pagina de start, fundalul la mouse deasupra, fundalul ferestrelor peste pagina. */
+:root {
+  --strong: #141416;
+  --strong-hover: #2b2b30;
+  --on-strong: #ffffff;
+  --panel: #141416;
+  --on-panel: #ffffff;
+  --hover-strong: #e6e7ea;
+  --backdrop: rgb(20 20 22 / 0.28);
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font);
+}
+
+/* Tema intunecata */
+:root[data-theme="dark"] {
+  --page: #0f1013;
+  --desk: #16171b;
+  --sheet: #1d1e23;
+  --sheet-soft: #24252b;
+  --hover: #2a2b31;
+  --hover-strong: #34353c;
+  --ink: #ecedf0;
+  --ink-soft: #a4a7b0;
+  --ink-faint: #6f727b;
+  --line: #2a2b31;
+  --line-strong: #383940;
+  --band: #1d1e23;
+  --band-ink: #ecedf0;
+  --band-soft: #a4a7b0;
+  --brand: #ecedf0;
+  --brand-dark: #d3d4d9;
+  --strong: #ecedf0;
+  --strong-hover: #d3d4d9;
+  --on-strong: #141416;
+  --panel: #2a2b33;
+  --on-panel: #ffffff;
+  --violet: #8c70ff;
+  --violet-soft: #2b2448;
+  --violet-ink: #c3b5ff;
+  --chart: #8c70ff;
+  --stamp: #a28cff;
+  --stamp-soft: #2b2448;
+  --debit: #ff7a7e;
+  --debit-soft: #3a1f22;
+  --credit: #5fd394;
+  --credit-soft: #183022;
+  --warn: #f2b45a;
+  --warn-soft: #3a2d14;
+  --credit-line: #2b5a3e;
+  --warn-line: #6b5127;
+  --debit-strong: #ff9a9d;
+  --info: #c3b5ff;
+  --info-soft: #2b2448;
+  --error-bg: #3a1f22;
+  --focus: #a28cff;
+  --backdrop: rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .qr,
+:root[data-theme="dark"] .company-settings .logo-field img { background: #ffffff; }
+
+/* Contrast ridicat: alb si negru, linii vizibile, culori mai inchise */
+:root[data-theme="contrast"] {
+  --page: #d9d9d9;
+  --desk: #ffffff;
+  --sheet: #ffffff;
+  --sheet-soft: #ffffff;
+  --hover: #e2e2e2;
+  --hover-strong: #cfcfcf;
+  --ink: #000000;
+  --ink-soft: #222222;
+  --ink-faint: #4a4a4a;
+  --line: #8a8a8a;
+  --line-strong: #555555;
+  --strong: #000000;
+  --strong-hover: #333333;
+  --violet: #3d12c9;
+  --violet-soft: #ded6ff;
+  --violet-ink: #24068f;
+  --debit: #a00000;
+  --credit: #005224;
+  --warn: #6b3c00;
+  --focus: #000000;
+}
+:root[data-theme="contrast"] input,
+:root[data-theme="contrast"] select,
+:root[data-theme="contrast"] textarea { border-color: var(--line-strong); }
+
+/* Culoarea de accent. Violetul e implicit; celelalte calculeaza nuantele din culoarea aleasa, in ambele teme. */
+:root[data-accent]:not([data-accent="violet"]) {
+  --violet-soft: color-mix(in srgb, var(--violet) 14%, var(--sheet));
+  --violet-ink: color-mix(in srgb, var(--violet) 78%, var(--ink));
+  --chart: var(--violet);
+  --stamp: var(--violet);
+  --stamp-soft: var(--violet-soft);
+  --info: var(--violet-ink);
+  --info-soft: var(--violet-soft);
+  --focus: var(--violet);
+}
+:root[data-accent="blue"] { --violet: #2563eb; }
+:root[data-accent="green"] { --violet: #0f8f6a; }
+:root[data-accent="orange"] { --violet: #dd5a12; }
+:root[data-accent="graphite"] { --violet: #4b5563; }
+:root[data-theme="dark"][data-accent="blue"] { --violet: #5b8cff; }
+:root[data-theme="dark"][data-accent="green"] { --violet: #2fc392; }
+:root[data-theme="dark"][data-accent="orange"] { --violet: #ff8a45; }
+:root[data-theme="dark"][data-accent="graphite"] { --violet: #9aa3b2; }
+
+/* Fontul */
+:root[data-font="segoe"] { --font: "Segoe UI", system-ui, sans-serif; }
+:root[data-font="arial"] { --font: Arial, "Helvetica Neue", sans-serif; }
+
+/* Densitatea listelor si a formularelor */
+:root[data-density="compact"] th,
+:root[data-density="compact"] td { padding-top: 4px; padding-bottom: 4px; }
+:root[data-density="compact"] button { min-height: 32px; padding-top: 3px; padding-bottom: 3px; }
+:root[data-density="compact"] input,
+:root[data-density="compact"] select { height: 32px; }
+:root[data-density="compact"] .node { min-height: 26px; }
+:root[data-density="comfortable"] th,
+:root[data-density="comfortable"] td { padding-top: 14px; padding-bottom: 14px; }
+:root[data-density="comfortable"] button { min-height: 46px; }
+:root[data-density="comfortable"] input,
+:root[data-density="comfortable"] select { height: 46px; }
+
+/* Bara de butoane de sus: iconite si text, doar iconite, doar text; marimea butoanelor */
+:root[data-toolbar="icons"] .quickbar .tool span { display: none; }
+:root[data-toolbar="icons"] .quickbar .tool { width: 46px; min-width: 0; padding: 0; }
+:root[data-toolbar="text"] .quickbar .tool svg { display: none; }
+:root[data-toolbar="text"] .quickbar .tool { width: auto; min-width: 64px; padding: 0 8px; font-size: 12.5px; }
+:root[data-buttons="small"] .quickbar { min-height: 48px; }
+:root[data-buttons="small"] .quickbar .tool { min-height: 40px; }
+:root[data-buttons="small"] .quickbar .tool svg { width: 16px; height: 16px; }
+:root[data-buttons="large"] .quickbar { min-height: 76px; }
+:root[data-buttons="large"] .quickbar .tool { min-height: 66px; width: 78px; font-size: 12.5px; }
+:root[data-buttons="large"] .quickbar .tool svg { width: 26px; height: 26px; }
+:root[data-buttons="large"][data-toolbar="icons"] .quickbar .tool { width: 56px; }
+
+/* Animatiile: reduse (mai scurte) sau oprite de tot */
+:root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before, :root[data-motion="reduced"] *::after {
+  animation-duration: 0.01s !important; transition-duration: 0.06s !important;
+}
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after {
+  animation: none !important; transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="normal"]) * { animation-duration: 0.01s !important; transition-duration: 0.06s !important; }
+}
+
+/* Colturile: usor rotunjite sau drepte (elementele rotunde, ca avatarul si punctele, raman rotunde) */
+:root[data-corners="soft"] { --radius: 8px; --card-radius: 12px; }
+:root[data-corners="square"] { --radius: 2px; --card-radius: 3px; }
+:root[data-corners="soft"] :is(button, input, select, textarea, .dialog, .card, .content, .split, .alert-card, .tag, .chip, .context-menu, .dropdown, .tool, .node, label.file-button) { border-radius: 8px; }
+:root[data-corners="square"] :is(button, input, select, textarea, .dialog, .card, .content, .split, .alert-card, .tag, .chip, .context-menu, .dropdown, .tool, .node, label.file-button) { border-radius: 2px; }
+
+/* Tabelele: randuri alternante, linii intre coloane, marimea textului, randul ales */
+:root[data-zebra="on"] tbody tr:nth-child(even):not(.picked):not(:hover) { background: var(--sheet-soft); }
+:root[data-gridlines="on"] :is(th, td) + :is(th, td) { border-left: 1px solid var(--line-strong); }
+:root[data-tablefont="small"] :is(td, th) { font-size: 12.5px; }
+:root[data-tablefont="large"] :is(td, th) { font-size: 15.5px; }
+:root[data-highlight="strong"] tr.picked,
+:root[data-highlight="strong"] tr.picked:hover { background: var(--violet); color: #ffffff; }
+:root[data-highlight="strong"] tr.picked :is(.muted, .tag, td) { color: #ffffff; }
+
+/* Bara de jos si scurtaturile de taste */
+:root[data-statusbar="off"] .statusbar { display: none; }
+:root[data-shortcuts="off"] kbd,
+:root[data-shortcuts="off"] .statusbar .hint { display: none; }
+
+/* Optiunile adaugate in Setari afisare */
+:root[data-digits="tabular"] :is(td, th, input) { font-variant-numeric: tabular-nums; }
+:root[data-weight="bold"] :is(td, label, .menu > button, .dropdown button) { font-weight: 500; }
+:root[data-stickyhead="on"] .scroll thead th { position: sticky; top: 0; z-index: 2; background: var(--sheet); }
+:root[data-rowhover="off"] tbody tr:hover:not(.picked) { background: transparent; }
+:root[data-wrapnames="on"] td { white-space: normal; overflow-wrap: anywhere; }
+:root[data-tabsplace="top"] .desk > .menubar { order: -3; }
+:root[data-tabsplace="top"] .desk > .quickbar { order: -2; }
+:root[data-tabsplace="top"] .desk > .tabs { order: -1; }
+:root[data-focusring="strong"] :is(button, input, select, textarea, a, [tabindex]):focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+:root[data-underline="on"] :is(a, button.link) { text-decoration: underline; text-underline-offset: 2px; }

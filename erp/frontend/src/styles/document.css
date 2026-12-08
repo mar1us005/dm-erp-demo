@@ -1,0 +1,421 @@
+/* Document */
+.document { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 12px; overflow: hidden; }
+.doc-head { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 22px; }
+.doc-main { position: relative; display: grid; gap: 12px; align-content: start; }
+.doc-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; min-height: 62px; padding-right: 170px; }
+.doc-title h2 { font-size: var(--fs-3xl); font-weight: 400; letter-spacing: -0.035em; }
+.doc-number { color: var(--ink-soft); font-size: var(--fs-lg); }
+.draft-mark { position: absolute; top: 4px; right: 4px; color: var(--ink-soft); font-size: var(--fs-md); }
+.stamp {
+  position: absolute; top: -8px; right: 2px; z-index: 2; display: grid; justify-items: center; gap: 0;
+  min-width: 150px; padding: 5px 13px 6px; color: var(--stamp);
+  border: 2.5px solid currentColor; border-radius: var(--r-sm); outline: 1px solid currentColor; outline-offset: 2px;
+  font-size: var(--fs-xs); transform: rotate(-4deg); opacity: 0.86; pointer-events: none; mix-blend-mode: multiply;
+  animation: press 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.stamp strong { font-size: var(--fs-lg); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+@keyframes press {
+  from { opacity: 0; transform: rotate(-4deg) scale(1.5); }
+  to { opacity: 0.86; transform: rotate(-4deg) scale(1); }
+}
+.client-panel { padding: 16px 18px; border-radius: var(--card-radius); background: var(--sheet-soft); }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 8px 0 0; }
+dt { color: var(--ink-soft); }
+dd { margin: 0; text-align: right; font-weight: 600; }
+.facts { grid-template-columns: 170px 1fr; margin: 0; }
+.facts dd { text-align: left; font-weight: 400; }
+.efactura { display: grid; gap: 4px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line-strong); }
+.confirm { margin-top: 10px; }
+.num.minus { color: var(--debit); font-weight: 600; }
+.doc-body { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.lines-area { display: flex; flex: 1; gap: 12px; min-height: 0; }
+.lines-area > .scroll { flex: 1; min-width: 0; }
+.lines td { padding: 4px 7px; }
+.lines td:nth-child(2) { min-width: 250px; }
+.lines input { min-width: 92px; max-width: 130px; margin-left: auto; display: block; text-align: right; }
+.lines input:disabled, .lines select:disabled { border-color: transparent; background: transparent; }
+.lines select:disabled { appearance: none; }
+.serial-panel { display: flex; flex: none; flex-direction: column; gap: 6px; width: 214px; padding: 10px; border-radius: var(--r-sm); background: var(--sheet-soft); }
+.serial-panel textarea { flex: 1; resize: none; }
+.doc-tabs { display: flex; gap: 4px; }
+.doc-tabs button { min-height: 34px; padding: 0 14px; background: transparent; font-size: var(--fs-md); }
+.doc-tabs button.active, .doc-tabs button.active:hover:not(:disabled) { background: var(--strong); color: var(--on-strong); }
+/* Doua niveluri de file, doua infatisari: fila mare (pastila neagra) schimba ecranul; fila mica, dedesubt
+   (jurnal, banca, solduri 1C), alege ce se vede in el: text simplu, cu o linie sub cea aleasa. Filtrele sunt .toggle. */
+.doc-tabs.journal-tabs { gap: 18px; border-bottom: 1px solid var(--line); }
+.doc-tabs.journal-tabs button { min-height: 32px; padding: 0 2px; border-radius: 0; color: var(--ink-soft); box-shadow: inset 0 -2px 0 transparent; }
+.doc-tabs.journal-tabs button:hover:not(:disabled) { background: transparent; color: var(--ink); }
+.doc-tabs.journal-tabs button.active, .doc-tabs.journal-tabs button.active:hover:not(:disabled) { background: transparent; color: var(--ink); font-weight: 500; box-shadow: inset 0 -2px 0 var(--strong); }
+.doc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 18px; color: var(--ink-soft); }
+.sum b { color: var(--ink); font-weight: 600; }
+.sum .grand { font-size: var(--fs-xl); color: var(--ink); letter-spacing: -0.02em; }
+.sum .grand b { font-weight: 700; }
+.pay { display: grid; gap: 8px; max-width: 480px; }
+.pay-row { display: grid; grid-template-columns: 1fr 140px; gap: 6px; }
+.actions-row { display: flex; gap: 6px; }
+.scrolling { overflow-y: auto; }
+.scrolling > .scroll { flex: none !important; }
+
+/* Randurile de intrare si iesire, cu coloanele din TN. */
+.lines.trade td:nth-child(2) { min-width: 0; white-space: nowrap; color: var(--ink-soft); }
+.lines.trade td.product { min-width: 250px; }
+.lines.trade input.narrow { min-width: 58px; max-width: 78px; }
+.lines.trade input.text { min-width: 150px; max-width: none; margin-left: 0; text-align: left; }
+.lines.trade .date-input { min-width: 128px; text-align: left; }
+.lines.trade td.strong { font-weight: 600; }
+.lines.trade td.lots { white-space: nowrap; }
+.lines.trade td.lots .link + .link { margin-left: 6px; }
+.lines.trade th { white-space: nowrap; }
+/* Oferta si contul: coloane de latime fixa pentru numere, produsul ia restul. Toate celulele au acelasi spatiu
+   dedesubt, ca eticheta de sub pret („piata: Ultra”) sa nu impinga randul si campurile sa stea pe aceeasi linie. */
+.lines.trade.quote { table-layout: fixed; width: 100%; }
+.lines.trade.quote th:nth-child(1) { width: 40px; }
+.lines.trade.quote th.c-qty { width: 96px; }
+.lines.trade.quote th.c-unit { width: 56px; }
+.lines.trade.quote th.c-price { width: 136px; }
+.lines.trade.quote th.c-cut { width: 92px; }
+.lines.trade.quote th.c-sum { width: 128px; }
+.lines.trade.quote th { text-align: right; }
+.lines.trade.quote th:first-child, .lines.trade.quote th.c-code, .lines.trade.quote th.c-name, .lines.trade.quote th.c-unit { text-align: left; }
+.lines.trade.quote th.c-code { width: 104px; }
+.lines.trade.quote th.sortable { cursor: pointer; user-select: none; }
+.lines.trade.quote th.sortable:hover { color: var(--ink); }
+.lines.trade.quote td.code { color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.lines.trade.quote tbody td { padding: 5px 7px 15px; vertical-align: top; line-height: 32px; }
+.lines.trade.quote tbody tr.empty td { padding: 12px 7px; }
+.lines.trade.quote td.product { color: var(--ink); min-width: 0; }
+.lines.trade.quote button.product-field { justify-content: flex-start; }
+.lines.trade.quote input, .lines.trade.quote input.narrow { width: 100%; min-width: 0; max-width: none; }
+.lines.trade.quote td.num { text-align: right; }
+.lines.trade.quote td.quote-price { position: relative; }
+.lines.trade.quote .price-source { position: absolute; right: 8px; bottom: 2px; line-height: 14px; font-size: var(--fs-xs); color: var(--ink-soft); white-space: nowrap; cursor: help; }
+.lines.trade.quote .price-source.floor, .lines.trade.quote .price-source.none { color: var(--warn); }
+.lines.trade.quote button.price-source { min-height: 0; padding: 0; border: 0; background: none; color: var(--violet-ink); font-weight: 500; }
+.lines.trade.quote button.price-source:hover { text-decoration: underline; }
+.lines.trade.quote td.under input { border-color: var(--debit); color: var(--debit); }
+.lines.trade.quote td.minus { color: var(--debit); }
+.quote-tools { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 6px; }
+.details { align-content: start; overflow: auto; }
+.detail-group { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 12px; margin: 0; padding: 10px 12px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.detail-group legend { padding: 0 6px; color: var(--ink-soft); font-size: var(--fs-sm); }
+.detail-group label.wide { grid-column: span 2; }
+.detail-group label.check { display: flex; flex-direction: row; align-items: center; gap: 8px; align-self: end; }
+.detail-group label.check input { width: 16px; min-height: 0; }
+.lines.trade td.product .picker input { min-width: 240px; max-width: none; margin-left: 0; text-align: left; }
+/* Descrierea sta pe acelasi rand cu termenul de plata, ca antetul sa nu ia din locul randurilor. */
+.doc-head .grid .after-due { grid-column: span 4; }
+.doc-head .grid .span-3 { grid-column: span 3; }
+.doc-head .grid .span-5 { grid-column: span 5; }
+@media (max-width: 1099px) {
+  .doc-head .grid .after-due, .doc-head .grid .span-3, .doc-head .grid .span-5 { grid-column: 1 / -1; }
+}
+
+/* Intrarea ca in TN: campuri care deschid nomenclatorul, valuta si cursul, toate coloanele vizibile. */
+.lines.trade { width: 100%; }
+.lines.trade input { min-width: 70px; max-width: 104px; }
+.lines.trade input.narrow { min-width: 50px; max-width: 66px; }
+.lines.trade input.text { min-width: 110px; }
+.lines.trade td.product { min-width: 220px; width: 34%; }
+.lines.trade button.product-field { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 8px; border: 1px solid transparent; background: transparent; font-weight: 500; text-align: left; }
+.lines.trade button.product-field:hover, .lines.trade button.product-field:focus-visible { border-color: var(--line-strong); background: var(--sheet); }
+.lines.trade button.product-field span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lines.trade button.product-field span:last-child { color: var(--ink-faint); }
+.lines.trade tr.empty td { padding: 26px 12px; color: var(--ink-soft); text-align: center; }
+.detail-group .kinds { display: flex; flex-wrap: wrap; gap: 6px 18px; grid-column: 1 / -1; }
+.detail-group .facts { grid-column: 1 / -1; }
+
+/* Ferestrele de alegere din nomenclator: grupe in stanga, lista in dreapta, cosul jos. Totul pe o grila fixa,
+   cu o singura derulare in fiecare zona. */
+.dialog.nomenclator { width: min(1180px, 100%); height: min(calc(calc(100 * var(--vh)) - 32px), 820px); }
+.dialog.nomenclator .dialog-body { overflow: hidden; padding: 4px 22px 4px; display: block; }
+.pick-body { display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px; height: 100%; }
+.pick-body aside { display: flex; min-height: 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.pick-body aside > * { flex: 1; min-width: 0; }
+.pick-list { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; min-height: 0; }
+.pick-list input[type="search"] { width: 100%; }
+.pick-search { display: flex; gap: 6px; align-items: center; }
+.pick-search input[type="search"] { flex: 1; min-width: 0; }
+.pick-body th.sortable { cursor: pointer; user-select: none; }
+.pick-body th.sortable:hover { color: var(--ink); }
+.pick-body td.market { color: var(--violet-ink); }
+/* Literele gasite de cautare, in liste. */
+mark { background: var(--warn-soft); color: inherit; border-radius: 2px; padding: 0; }
+.pick-body .scroll, .pick-body .basket { overflow: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.pick-body .basket { grid-column: 1 / -1; height: 172px; }
+.pick-body table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.pick-body col.w-code { width: 124px; }
+.pick-body col.w-mid { width: 150px; }
+.pick-body col.w-unit { width: 64px; }
+.pick-body col.w-num { width: 128px; }
+.pick-body col.w-x { width: 48px; }
+.pick-body th { position: sticky; top: 0; z-index: 1; height: 36px; padding: 0 12px; background: var(--sheet-soft); text-align: left; font-size: var(--fs-sm); font-weight: 500; white-space: nowrap; }
+.pick-body th.num, .pick-body td.num { text-align: right; }
+.pick-body td { height: 38px; padding: 0 12px; font-size: var(--fs-md); cursor: default; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick-body td.code { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.pick-body .basket td { height: 42px; }
+.pick-body .basket input { width: 100%; height: 32px; min-height: 0; padding: 0 8px; border-radius: var(--r-sm); text-align: right; -moz-appearance: textfield; appearance: textfield; }
+.pick-body .basket input::-webkit-outer-spin-button, .pick-body .basket input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pick-body .basket button.remove { width: 28px; min-height: 28px; padding: 0; border-radius: 50%; line-height: 1; }
+.pick-body .basket tfoot td { position: sticky; bottom: 0; height: 34px; background: var(--sheet-soft); font-size: var(--fs-md); }
+@media (max-width: 760px) {
+  .dialog.nomenclator { height: auto; }
+  .dialog.nomenclator .dialog-body { overflow: auto; }
+  .pick-body { grid-template-columns: 1fr; height: auto; }
+  .pick-body aside { max-height: 150px; }
+  .pick-body .scroll { max-height: 40vh; }
+}
+/* Coloanele intrarii incap toate pe ecran: fara sagetile campurilor numerice, cu celule mai stranse. */
+.lines.trade td, .lines.trade th { padding-left: 5px; padding-right: 5px; }
+.lines.trade input[type="number"] { -moz-appearance: textfield; appearance: textfield; padding-left: 6px; padding-right: 6px; }
+.lines.trade input[type="number"]::-webkit-outer-spin-button, .lines.trade input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.lines.trade input { min-width: 84px; max-width: 108px; }
+.lines.trade input.narrow { min-width: 52px; max-width: 64px; }
+.lines.trade input.text { min-width: 80px; }
+.lines.trade .date-input { min-width: 122px; max-width: 128px; padding-left: 6px; padding-right: 4px; }
+.lines.trade td.product { min-width: 190px; width: auto; }
+.lines-area:has(.lines.trade) .serial-panel { width: 172px; }
+/* Panoul de serii: se trage de marginea stanga ca sa se lateasca. */
+.serial-panel { position: relative; max-width: 70%; }
+.serial-panel h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.serial-panel h3 .link { font-size: var(--fs-sm); font-weight: 500; }
+.serial-grip { position: absolute; top: 0; bottom: 0; left: -8px; width: 12px; cursor: col-resize; touch-action: none; }
+.serial-grip::after { content: ""; position: absolute; top: 40%; bottom: 40%; left: 5px; width: 3px; border-radius: 3px; background: var(--line-strong); }
+.serial-grip:hover::after { top: 12px; bottom: 12px; background: var(--violet); }
+
+/* Antetul documentului pe o grila de sase coloane egale: campurile stau in locurile lor, fara suprapuneri. */
+.doc-head .grid > * { min-width: 0; }
+@media (min-width: 1100px) {
+  .doc-head .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+}
+/* Campul care deschide nomenclatorul arata ca orice alt camp. */
+.doc-head button.bank-field { height: 40px; min-height: 0; padding: 6px 12px; border-radius: var(--radius); background: var(--sheet-soft); font-size: inherit; color: var(--ink); }
+.doc-head button.bank-field:hover:not(:disabled) { background: var(--sheet); border-color: var(--violet); }
+.doc-head button.bank-field:disabled { opacity: 1; border-color: transparent; }
+.doc-head button.bank-field span:last-child { color: var(--ink-faint); }
+/* Numele lung al clientului ramane pe un rand, taiat cu „…”, si nu trece peste campul de alaturi. */
+.doc-head label:has(> button.bank-field) { min-width: 0; }
+.doc-head button.bank-field { overflow: hidden; }
+.doc-head button.bank-field span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Capul de coloana sta deasupra cifrei din camp, nu deasupra marginii lui. */
+.lines.trade th.num, .lines.trade td.num { padding-right: 12px; }
+.lines.trade th { height: 34px; font-weight: 500; }
+.lines.trade td { height: 44px; }
+
+/* Confirmarea: mesajul si doua butoane egale, fara „×” (Anuleaza inchide). */
+.dialog.confirm { width: min(440px, 100%); }
+.dialog.confirm header { padding: 22px 24px 6px; }
+.dialog.confirm .close { display: none; }
+.dialog.confirm .dialog-body { padding: 4px 24px 8px; }
+.dialog.confirm .confirm-message { color: var(--ink-soft); line-height: 1.5; }
+.dialog.confirm footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 24px 22px; }
+.dialog.confirm footer button { width: 100%; }
+/* Butoanele din dreapta filelor: setarile contabile si coloanele care se arata la cerere. */
+.doc-tabs button.toggle { min-height: 32px; border: 1px solid var(--line-strong); background: var(--sheet); font-size: var(--fs-md); }
+.doc-tabs button.toggle.side { margin-left: auto; }
+.doc-tabs button.toggle[aria-pressed="true"] { border-color: var(--violet); background: var(--violet-soft); color: var(--violet-ink); }
+
+/* Verificarea seriilor: numaratoarea colorata si lista de probleme sub camp. */
+.serial-count { margin: 0; font-size: var(--fs-md); font-weight: 500; color: var(--ink-soft); }
+.serial-count.s-ok { color: var(--credit); }
+.serial-count.s-warn { color: var(--warn); }
+.serial-count.s-error { color: var(--debit); }
+/* Costul pe fiecare serie: tabel scurt serie / cost, cu scanarea dedesubt. */
+.serial-costs { display: flex; flex: 1; min-height: 0; flex-direction: column; gap: 6px; overflow: auto; }
+.serial-costs table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
+.serial-costs th { font-size: var(--fs-sm); font-weight: 500; color: var(--ink-soft); text-align: left; padding: 2px 4px; }
+.serial-costs td { padding: 1px 4px; border-top: 1px solid var(--line); }
+.serial-costs td.code { font-family: inherit; white-space: nowrap; }
+.serial-costs td:has(input) { width: 96px; }
+.serial-costs input[type="number"] { width: 92px; text-align: right; }
+.serial-costs p { margin: 0; font-size: var(--fs-sm); }
+.serial-costs .serial-plus { display: flex; gap: 6px; }
+.serial-costs .serial-plus input { flex: 1; }
+table.serial-margins { flex: none; }
+.serial-panel > .toggle { align-self: flex-start; }
+.cost-range { display: block; font-size: var(--fs-xs); color: var(--ink-soft); white-space: nowrap; }
+.serial-issues { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); line-height: 1.4; overflow-wrap: anywhere; }
+.serial-issues li { padding: 6px 8px; border-radius: var(--r-sm); background: var(--sheet); border-left: 3px solid var(--line-strong); }
+.serial-issues li.i-error { border-left-color: var(--debit); color: var(--debit); }
+.serial-issues li.i-warn { border-left-color: var(--warn); }
+.serial-issues li.i-info { color: var(--ink-soft); }
+.lines.trade td.serial-state { font-variant-numeric: tabular-nums; color: var(--ink-soft); white-space: nowrap; }
+.lines.trade td.serial-state.s-ok { color: var(--credit); }
+.lines.trade td.serial-state.s-warn { color: var(--warn); }
+.lines.trade td.serial-state.s-error { color: var(--debit); font-weight: 600; }
+.lines.trade input.account { min-width: 72px; max-width: 84px; text-align: right; }
+
+/* Setarile contabile. */
+.accounting { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.accounting .scheme-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.accounting .scheme-name { display: flex; flex: 1; gap: 8px; }
+.accounting .scheme-name input { flex: 1; min-width: 0; }
+button.link.danger-link { color: var(--debit); }
+.serial-panel textarea { min-height: 132px; }
+.serial-issues { flex: none; max-height: 45%; overflow: auto; }
+
+/* Etichetele de stare ale documentului: Ciorna, La depozit, Scanat, Inregistrat, Finalizat. */
+.doc-stage { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: var(--r-pill); background: var(--hover); color: var(--ink-soft); font-size: var(--fs-sm); font-weight: 500; white-space: nowrap; }
+.doc-stage.s-warehouse { background: var(--warn-soft); color: var(--warn); }
+.doc-stage.s-scanned { background: var(--violet-soft); color: var(--violet-ink); }
+.doc-stage.s-posted { background: var(--sheet-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.doc-stage.s-done { background: var(--credit-soft); color: var(--credit); }
+.stage-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-sm); }
+
+/* Ecranul depozitarului. */
+.scan-queue { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; height: 100%; min-height: 0; padding: 16px; }
+.scan-queue.empty { display: block; }
+.scan-queue h2 { margin: 0; font-size: var(--fs-xl); font-weight: 600; }
+.scan-docs { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.scan-docs ul { flex: 1; display: grid; align-content: start; gap: 6px; margin: 0; padding: 0; overflow: auto; list-style: none; }
+.scan-docs li button { display: grid; gap: 2px; width: 100%; min-height: 0; padding: 10px 12px; border-radius: var(--radius); background: var(--sheet-soft); text-align: left; white-space: normal; }
+.scan-docs li button.active { background: var(--violet-soft); box-shadow: inset 0 0 0 1px var(--violet); }
+.scan-docs li span { font-size: var(--fs-sm); }
+.scan-main { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.scan-main > p { margin: 0; }
+.scan-main > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.scan-main > header p { margin: 4px 0 0; font-size: var(--fs-md); }
+.scan-box input { width: min(420px, 80vw); height: 48px; font-size: var(--fs-lg); border-color: var(--violet); }
+.scan-body { display: flex; flex: 1; gap: 12px; min-height: 0; }
+.scan-body .scroll { flex: 1; min-width: 0; overflow: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.scan-body table { width: 100%; border-collapse: collapse; }
+.scan-body th { position: sticky; top: 0; height: 36px; padding: 0 12px; background: var(--sheet-soft); text-align: left; font-size: var(--fs-sm); font-weight: 500; }
+.scan-body td { height: 42px; padding: 0 12px; font-size: var(--fs-base); }
+.scan-body th.num, .scan-body td.num { text-align: right; }
+.scan-body td.code { color: var(--ink-soft); white-space: nowrap; }
+.scan-body .serial-panel { width: 320px; max-width: 45%; }
+.scan-body td.serial-state.s-ok { color: var(--credit); }
+.scan-body td.serial-state.s-error { color: var(--debit); font-weight: 600; }
+.scan-main > footer { display: flex; flex: none; justify-content: flex-end; align-items: center; gap: 8px; }
+@media (max-width: 760px) {
+  .scan-queue { grid-template-columns: 1fr; height: auto; }
+  .scan-docs ul { max-height: 180px; }
+  .scan-body { flex-direction: column; }
+  .scan-body .serial-panel { width: auto; max-width: none; }
+}
+
+/* Cautarea in randuri, istoricul si anularea stergerii */
+.doc-tabs input.find-line { margin-left: auto; width: 200px; min-height: 30px; padding: 2px 10px; font-size: var(--fs-md); }
+.doc-history { display: block; overflow: auto; }
+.doc-history h3 { margin: 4px 0 8px; font-size: var(--fs-base); }
+.doc-history table { width: 100%; margin-bottom: 18px; }
+.document { position: relative; }
+.card.pay textarea { width: 100%; min-height: 110px; font-family: ui-monospace, monospace; font-size: var(--fs-sm); }
+.source-list { max-height: 50vh; margin: 10px 0; }
+.doc-postings .postings-state { margin: 0 0 8px; }
+.doc-postings .client-warning { margin: 0 0 12px; }
+.doc-postings .client-warning ul { margin: 4px 0 0; padding-left: 18px; }
+.invoice-flow { display: grid; gap: 6px; }
+.invoice-flow ol { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 0; padding: 0; list-style: none; }
+.invoice-flow ol li { position: relative; display: grid; grid-template-columns: 20px auto; column-gap: 8px; align-items: center; max-width: 300px; margin-right: 12px; padding-right: 26px; font-size: var(--fs-md); }
+.invoice-flow ol li:last-child { margin-right: 0; padding-right: 0; }
+.invoice-flow ol li:not(:last-child)::after { content: ""; position: absolute; top: 9px; right: 0; width: 16px; border-top: 1.5px solid var(--line-strong); }
+.invoice-flow .mark { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-size: var(--fs-xs); font-weight: 700; line-height: 1; }
+.invoice-flow .title { font-weight: 600; white-space: nowrap; }
+.invoice-flow .note { grid-column: 2; overflow: hidden; color: var(--ink-soft); font-size: var(--fs-sm); text-overflow: ellipsis; white-space: nowrap; }
+.invoice-flow li.done .mark { border-color: var(--info); background: var(--info); color: var(--sheet); }
+.invoice-flow li.now .mark { border-color: var(--info); color: var(--info); }
+.invoice-flow li.error .mark { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+.invoice-flow li.wait .title { color: var(--ink-soft); font-weight: 400; }
+.flow-checks { display: flex; flex-wrap: wrap; gap: 6px; max-height: 92px; margin: 0; padding: 0; overflow-y: auto; list-style: none; font-size: var(--fs-sm); }
+.flow-checks li { padding: 4px 8px; border-radius: var(--r-sm); background: var(--info-soft); color: var(--info); }
+.flow-checks li.stop { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+.flow-more summary { width: fit-content; color: var(--ink-soft); font-size: var(--fs-sm); cursor: pointer; }
+.flow-more .flow-checks { margin-top: 6px; }
+/* Panoul partenerului nu mai inalta antetul: ce nu incape se deruleaza in el. */
+.client-panel { height: 0; min-height: 100%; overflow-y: auto; }
+.doc-head .grid .span-2 { grid-column: span 2; }
+.doc-head .grid .full { grid-column: 1 / -1; }
+.detail-fold { grid-column: 1 / -1; }
+.detail-fold summary { padding: 4px 2px; color: var(--ink-soft); font-size: var(--fs-md); cursor: pointer; }
+.detail-fold[open] summary { margin-bottom: 8px; }
+.invoice-defaults .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.dialog.incoming { width: min(1180px, 100%); height: min(calc(calc(100 * var(--vh)) - 32px), 780px); }
+.dialog.incoming .dialog-body { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.dialog.incoming-new { width: min(980px, 100%); }
+.incoming-facts { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 28px; margin: 0; }
+.incoming-facts dt { color: var(--ink-soft); font-size: var(--fs-sm); }
+.incoming-facts dd { margin: 2px 0 0; font-weight: 600; }
+.incoming-facts dd .muted { font-weight: 400; }
+.incoming-facts select { min-width: 200px; }
+.incoming-facts .end { margin-left: auto; }
+.incoming-supplier { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; }
+.incoming-tools { margin: 0; }
+.incoming-lines td, .incoming-new-table td { vertical-align: middle; }
+/* Intrarile din care se alege cea pe care e cheltuiala facturii de transport sau de vama. */
+.cost-targets { width: 100%; }
+.cost-targets th:first-child { width: 36px; }
+.cost-targets td { vertical-align: middle; white-space: nowrap; }
+.cost-targets td:nth-child(4) { white-space: normal; }
+.cost-targets tbody tr { cursor: pointer; }
+.incoming-lines tr:focus-visible { outline: 2px solid var(--violet); outline-offset: -2px; }
+.incoming-lines button.bank-field { width: 100%; min-width: 260px; height: 34px; min-height: 0; padding: 4px 10px; border-radius: var(--r-sm); background: var(--sheet-soft); text-align: left; }
+.incoming-lines tr.m-none button.bank-field { border-color: var(--warn); }
+.incoming-lines tr.m-none button.bank-field span:first-child { color: var(--ink-soft); }
+.incoming-lines td.row-actions { white-space: nowrap; }
+.match-tag { display: inline-block; padding: 2px 9px; border-radius: var(--r-pill); font-size: var(--fs-sm); white-space: nowrap; }
+.match-tag.m-known, .match-tag.m-chosen { background: var(--credit-soft); color: var(--credit); }
+.match-tag.m-proposed { background: var(--info-soft); color: var(--info); }
+.match-tag.m-none { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+.incoming-tally { font-weight: 600; }
+.incoming-blocker { margin-right: 6px; font-size: var(--fs-sm); }
+.incoming-group { display: grid; gap: 4px; max-width: 420px; margin-bottom: 10px; }
+.incoming-new-table input:not([type="checkbox"]) { width: 100%; min-width: 280px; min-height: 32px; }
+.incoming-new-table input[type="checkbox"] { width: 16px; min-height: 0; }
+.incoming-new-table tr.skipped td { color: var(--ink-faint); }
+.incoming-lines .near { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 3px; color: var(--ink-soft); font-size: var(--fs-sm); }
+.incoming-lines .near button.link { min-height: 0; padding: 0; font-size: var(--fs-sm); text-align: left; }
+.match-why { display: block; max-width: 230px; margin-top: 2px; color: var(--ink-soft); font-size: var(--fs-xs); line-height: 1.25; }
+.incoming-new-table select { min-width: 220px; min-height: 32px; }
+.incoming-new-table td.supplier-text { max-width: 260px; overflow: hidden; font-size: var(--fs-sm); text-overflow: ellipsis; white-space: nowrap; }
+.dialog.incoming-new { width: min(1240px, 100%); }
+.incoming-lines { table-layout: fixed; width: 100%; }
+.incoming-lines th:nth-child(1) { width: 40px; }
+.incoming-lines th:nth-child(3) { width: 84px; }
+.incoming-lines th:nth-child(4) { width: 96px; }
+.incoming-lines th:nth-child(5) { width: 58px; }
+.incoming-lines th:nth-child(6) { width: 36%; }
+.incoming-lines th:nth-child(7) { width: 170px; }
+.incoming-lines th:nth-child(8) { width: 92px; }
+.incoming-lines td:nth-child(2) { overflow: hidden; }
+.incoming-lines td:nth-child(2) .article { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.incoming-lines button.bank-field { min-width: 0; }
+.incoming-lines button.bank-field span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.match-why { max-width: none; }
+/* Fereastra facturii primite: cele doua denumiri se vad intregi, una langa alta, iar actiunile stau pe fiecare rand. */
+.incoming-lines th:nth-child(2) { width: auto; }
+.incoming-lines th:nth-child(6) { width: 32%; }
+.incoming-lines th:nth-child(7) { width: 150px; }
+.incoming-lines th:nth-child(8) { width: 124px; }
+.incoming-lines td { vertical-align: top; padding-top: 10px; padding-bottom: 10px; }
+.incoming-lines td:nth-child(2) .article { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; overflow-wrap: anywhere; }
+.incoming-lines td:nth-child(2) .muted { display: block; margin-top: 2px; font-size: var(--fs-sm); }
+.incoming-lines .own-product { display: block; overflow-wrap: anywhere; }
+.incoming-lines .own-product .muted { font-size: var(--fs-sm); }
+.incoming-lines .own-product.missing { color: var(--warn); font-weight: 600; }
+.incoming-lines td.row-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: normal; }
+.incoming-lines td.row-actions button.link { min-height: 0; padding: 0; font-size: var(--fs-md); }
+.incoming-lines td.row-actions button.confirm { min-height: 28px; padding: 2px 12px; border-radius: var(--r-pill); background: var(--info); border-color: var(--info); color: var(--sheet); font-size: var(--fs-md); }
+.incoming-lines tr.m-proposed td:nth-child(6) { box-shadow: inset 3px 0 0 var(--info); padding-left: 12px; }
+.incoming-lines tr.m-none td:nth-child(6) { box-shadow: inset 3px 0 0 var(--warn); padding-left: 12px; }
+.incoming-lines th:nth-child(2) { width: 31%; }
+.incoming-lines th:nth-child(6) { width: 31%; }
+.incoming-lines th:nth-child(3) { width: 72px; }
+.incoming-lines th:nth-child(4) { width: 88px; }
+.incoming-lines th:nth-child(5) { width: 52px; }
+.incoming-lines th:nth-child(7) { width: 138px; }
+.incoming-lines th:nth-child(8) { width: 112px; }
+
+/* Randurile simple (transfer, inventar, asamblare): produsul ocupa coloana lui, rolul ramane ingust. */
+.lines:not(.trade) td .picker input { min-width: 280px; max-width: none; width: 100%; margin-left: 0; text-align: left; }
+.lines:not(.trade) td select { width: auto; min-width: 150px; max-width: 200px; }
+
+/* Facturile neplatite ale partenerului, sub suma incasarii. */
+.open-invoices { margin: 12px 0 0; }
+.open-invoices h3 { margin: 0 0 6px; font-size: var(--fs-base); }
+.open-invoices table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
+.open-invoices th { padding: 6px 8px; color: var(--ink-soft); font-size: var(--fs-sm); font-weight: 500; text-align: left; }
+.open-invoices td { padding: 6px 8px; border-top: 1px solid var(--line); }
+.open-invoices th.num, .open-invoices td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.open-invoices td.minus { color: var(--debit); }
+.open-invoices td button:not(.link) { min-height: 28px; padding: 0 10px; }

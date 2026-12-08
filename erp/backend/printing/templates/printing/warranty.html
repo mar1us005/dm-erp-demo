@@ -1,0 +1,31 @@
+{% extends "printing/base.html" %}
+{% block content %}
+<div class="parties">
+  {% include "printing/_party.html" with label=t.seller party=company %}
+  {% include "printing/_party.html" with label=t.buyer party=buyer %}
+</div>
+<p>{{ t.invoice_ref }} {{ doc.number }} {{ t.date_of }} {{ date }}{% if einvoice %} · e-Factura {{ einvoice.seria }} {{ einvoice.number }}{% endif %}</p>
+<table>
+  <thead>
+    <tr><th>{{ t.code }}</th><th>{{ t.product }}</th><th class="num">{{ t.qty }}</th><th>{{ t.serials }}</th><th class="num">{{ t.warranty_months }}</th><th>{{ t.warranty_until }}</th></tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.code }}</td><td>{{ row.name }}</td><td class="num">{{ row.qty }}</td><td>{{ row.serials|default:"—" }}</td>
+      <td class="num">{% if row.months %}{{ row.months }}{% else %}{{ t.no_warranty }}{% endif %}</td><td>{{ row.until|default:"—" }}</td>
+    </tr>
+    {% for part in row.components %}
+    <tr class="component">
+      <td>{{ part.code }}</td><td>&nbsp;&nbsp;↳ {{ part.name }}</td><td class="num">{{ part.qty }}</td><td>{{ part.serials|default:"—" }}</td><td></td><td></td>
+    </tr>
+    {% endfor %}
+    {% endfor %}
+  </tbody>
+</table>
+<p class="words">{{ t.warranty_terms }}</p>
+<div class="sign">
+  <div><span>{{ t.released }}</span></div>
+  <div><span>{{ t.received }}</span></div>
+</div>
+{% endblock %}

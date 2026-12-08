@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ title }} {{ doc.number }}{% if doc.partner %} {{ doc.partner.name }}{% endif %}</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm; }
+  * { box-sizing: border-box; }
+  html { background: #fff; }
+  body { max-width: 184mm; margin: 0 auto; padding: 6mm 0; color: #111; font: 10.5pt/1.35 "Segoe UI", Arial, sans-serif; }
+  h1 { margin: 0; font-size: 18pt; font-weight: 600; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8mm; padding-bottom: 3mm; border-bottom: 1.5pt solid #111; }
+  .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin: 4mm 0; }
+  .party h2 { margin: 0 0 1mm; font-size: 9pt; font-weight: 400; color: #555; }
+  .party strong { font-size: 11.5pt; }
+  .party p, .facts p { margin: 0; }
+  table { width: 100%; margin-top: 3mm; border-collapse: collapse; }
+  th, td { padding: 1.4mm 1.6mm; border-bottom: .5pt solid #999; text-align: left; vertical-align: top; }
+  th { border-bottom: 1pt solid #111; font-size: 9pt; font-weight: 600; }
+  tr { break-inside: avoid; }
+  .num { text-align: right; white-space: nowrap; }
+  .serials { color: #444; font-size: 9pt; }
+  tr.component td { color: #444; font-size: 9pt; border-top: 0; }
+  .totals { width: 80mm; margin: 3mm 0 0 auto; }
+  .totals div { display: flex; justify-content: space-between; padding: .6mm 1.6mm; }
+  .totals .grand { margin-top: 1mm; border-top: 1pt solid #111; font-size: 12.5pt; font-weight: 700; }
+  .words { margin: 4mm 0; }
+  .sign { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10mm; margin-top: 12mm; break-inside: avoid; }
+  .sign div { padding-top: 9mm; border-bottom: .5pt solid #111; }
+  .sign span { display: block; margin-top: -9mm; padding-bottom: 8mm; font-size: 9pt; color: #444; }
+  .caption { margin-top: 1mm; color: #555; font-size: 8.5pt; }
+  .draft { margin: 0 0 3mm; padding: 1.5mm 3mm; border: 1pt solid #111; font-weight: 600; text-align: center; }
+  .facts { display: grid; grid-template-columns: 42mm 1fr; gap: 1.5mm 4mm; margin: 5mm 0; }
+  .facts .label { color: #555; }
+  .facts .sum { font-size: 14pt; font-weight: 700; }
+  .qr { margin-top: 6mm; font-size: 9pt; }
+  .qr img { display: block; width: 28mm; height: 28mm; }
+  .letterhead { display: flex; align-items: center; gap: 5mm; margin-bottom: 3mm; }
+  .letterhead img { max-height: 16mm; max-width: 45mm; object-fit: contain; }
+  .letterhead .firm { font-size: 9pt; color: #333; }
+  .letterhead .firm strong { display: block; font-size: 12pt; color: #111; }
+  .doc-footer { margin-top: 6mm; padding-top: 2mm; border-top: .5pt solid #999; font-size: 9pt; color: #333; white-space: pre-line; }
+  .people { display: flex; gap: 12mm; margin-top: 4mm; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+{% if is_draft %}<p class="draft">{{ t.draft }}</p>{% endif %}
+{% if letterhead %}
+<div class="letterhead">
+  {% if company.logo %}<img src="{{ company.logo }}" alt="">{% endif %}
+  <div class="firm"><strong>{{ company.name }}</strong>{{ company.address }}{% if company.phone %} · {{ t.phone }} {{ company.phone }}{% endif %}{% if company.email %} · {{ company.email }}{% endif %}{% if company.website %} · {{ company.website }}{% endif %}</div>
+</div>
+{% endif %}
+<header class="head">
+  <h1>{{ title }}</h1>
+  <div>{{ t.number }} <strong>{{ doc.number|default:"—" }}</strong> {{ t.date_of }} {{ date }}</div>
+</header>
+{% block content %}{% endblock %}
+{% if letterhead %}{% if company.director or company.accountant %}<div class="people">{% if company.director %}<span>{{ t.director }}: {{ company.director }}</span>{% endif %}{% if company.accountant %}<span>{{ t.accountant }}: {{ company.accountant }}</span>{% endif %}</div>{% endif %}{% endif %}
+{% if letterhead and company.footer %}<div class="doc-footer">{{ company.footer }}</div>{% endif %}
+{% if einvoice %}<div class="qr"><img src="{{ einvoice.qr_source }}" alt="QR e-Factura">e-Factura {{ einvoice.seria }} {{ einvoice.number }}</div>{% endif %}
+</body>
+</html>

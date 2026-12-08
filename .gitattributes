@@ -1,0 +1,8 @@
+* text=auto
+
+# Scripturile PowerShell raman cu sfarsit de linie Windows.
+*.ps1 text eol=crlf
+
+# Fisierele extrase din 1C si TN se pastreaza exact cum sunt.
+docs/1c-info/** -text
+docs/extras/** -text

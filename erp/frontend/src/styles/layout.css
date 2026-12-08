@@ -1,0 +1,138 @@
+/* Spatiul de lucru in structura TN: meniu text, bara de butoane pe grupe,
+   fereastra activa cu titlu, filele ferestrelor jos si bara de stare. */
+html { background: var(--page); }
+.logo { display: block; flex: none; }
+.desk { display: flex; flex-direction: column; height: calc(100 * var(--vh)); box-sizing: border-box; background: var(--page); }
+
+/* Meniul */
+.menubar {
+  position: relative; z-index: 5; flex: none; display: flex; align-items: center; gap: 4px;
+  min-height: 42px; padding: 0 8px; background: var(--sheet); border-bottom: 1px solid var(--line);
+}
+.brand { flex: none; display: grid; place-items: center; width: 38px; min-height: 34px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; }
+.brand:hover:not(:disabled) { background: var(--hover); }
+.company { flex: none; max-width: 240px; margin: 0 10px 0 2px; overflow: hidden; color: var(--ink-soft); font-size: var(--fs-md); white-space: nowrap; text-overflow: ellipsis; }
+.menus { display: flex; flex: 1; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.menu > button {
+  min-height: 32px; padding: 0 11px; border: 0; border-radius: var(--r-sm); background: transparent;
+  color: var(--ink); font-size: var(--fs-md); font-weight: 500; white-space: nowrap;
+}
+.menu > button:hover:not(:disabled) { background: var(--hover); }
+.menu > button.active, .menu > button.active:hover:not(:disabled) { background: var(--strong); color: var(--on-strong); }
+.session { display: flex; flex: none; align-items: center; gap: 6px; color: var(--ink-soft); font-size: var(--fs-md); }
+.session button { display: grid; place-items: center; width: 34px; min-height: 34px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); }
+.session .account { display: flex; gap: 8px; width: auto; padding: 0 12px 0 3px; border-radius: var(--r-pill); font-size: var(--fs-md); font-weight: 500; }
+.avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: var(--fs-sm); font-weight: 600; }
+.session button:hover:not(:disabled) { background: var(--hover); }
+.dropdown {
+  position: absolute; z-index: 20; display: grid; min-width: 260px; max-height: calc(100 * var(--vh) - 56px); margin-top: 4px; overflow: hidden auto;
+  padding: 6px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--sheet); color: var(--ink);
+  box-shadow: 0 16px 36px -14px rgb(20 20 22 / 0.25); transform-origin: top left; animation: drop 0.14s var(--ease);
+}
+@keyframes drop { from { opacity: 0; transform: translateY(-4px); } }
+.dropdown button { display: flex; justify-content: space-between; gap: 28px; min-height: 34px; border: 0; border-radius: var(--r-sm); background: transparent; text-align: left; font-size: var(--fs-md); }
+.dropdown button:hover:not(:disabled) { background: var(--violet-soft); color: var(--violet-ink); }
+.dropdown .heading { padding: 10px 10px 3px; color: var(--ink-faint); font-size: var(--fs-sm); font-weight: 500; }
+.dropdown .heading:first-child { padding-top: 4px; }
+kbd { color: var(--ink-faint); font: inherit; font-size: var(--fs-sm); }
+
+/* Bara de butoane, pe grupe */
+.quickbar {
+  flex: none; display: flex; align-items: stretch; min-height: 62px; padding: 4px 6px;
+  overflow-x: auto; scrollbar-width: none; background: var(--desk); border-bottom: 1px solid var(--line-strong);
+}
+.tool-group { display: flex; flex: none; gap: 1px; padding: 0 4px; border-right: 1px solid var(--line-strong); }
+.tool-group:last-child { border-right: 0; }
+.tool {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  flex: none; min-width: 52px; min-height: 52px; padding: 0 5px; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--ink); font-size: var(--fs-xs);
+}
+.tool span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool:hover:not(:disabled) { background: var(--hover-strong); }
+.tool.current { background: var(--violet-soft); color: var(--violet-ink); }
+/* Butoanele care creeaza un document: un „+” mic langa iconita. */
+.tool.create { position: relative; }
+.tool.create::after {
+  content: "+"; position: absolute; top: 4px; left: calc(50% + 5px); width: 13px; height: 13px; border-radius: 50%;
+  background: var(--violet); color: var(--on-accent); font-size: var(--fs-xs); font-weight: 700; line-height: 13px; text-align: center;
+}
+
+/* Spatiul ferestrelor */
+.stage { position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 10px 12px 0; }
+.stage > .home, .stage > :not(.window) { height: 100%; }
+.window {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  background: var(--sheet); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: 0 10px 28px -12px rgb(20 20 22 / 0.18);
+}
+.window[hidden] { display: none; }
+.window-bar { flex: none; display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 6px 0 14px; border-bottom: 1px solid var(--line); }
+.window-bar h2 { margin: 0; font-size: var(--fs-md); font-weight: 600; }
+.window-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--violet); }
+.window-bar .grow { flex: 1; }
+.window-bar button { width: 32px; min-height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-soft); font-size: var(--fs-xl); line-height: 1; }
+.window-bar button:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.window-body { flex: 1; min-height: 0; overflow: hidden; }
+.window-body > * { height: 100%; }
+.window-body .split, .window-body .content, .window-body .document { border-radius: 0; box-shadow: none; }
+
+/* Filele ferestrelor deschise */
+.tabs { display: flex; flex: none; gap: 4px; min-height: 38px; align-items: center; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+.tab { display: flex; flex: none; align-items: center; border-radius: var(--r-sm); color: var(--ink-soft); }
+.tab.active { background: var(--sheet); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgb(20 20 22 / 0.08); }
+.tab button { min-height: 28px; padding: 0 4px 0 12px; border: 0; border-radius: var(--r-sm); background: transparent; color: inherit; font: inherit; font-size: var(--fs-md); }
+.tab .x { padding: 0 10px 0 6px; color: var(--ink-faint); }
+.tab button:hover:not(:disabled) { background: transparent; color: var(--ink); }
+
+/* Bara de stare */
+.statusbar {
+  flex: none; display: flex; align-items: center; gap: 18px; min-height: 26px; padding: 0 14px;
+  overflow: hidden; background: var(--sheet); border-top: 1px solid var(--line-strong);
+  color: var(--ink-soft); font-size: var(--fs-sm); white-space: nowrap;
+}
+.statusbar .hint { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.statusbar b { color: var(--ink); font-weight: 500; }
+.statusbar .sync { display: inline-flex; align-items: center; gap: 6px; }
+.statusbar .sync i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-faint); }
+.statusbar .sync.ok i { background: var(--credit); }
+.statusbar .sync.busy i { background: var(--violet); }
+.statusbar .sync.error { color: var(--debit); }
+.statusbar .sync.error i { background: var(--debit); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Un tabel nu se strange la 1px decat ca bloc; altfel impinge pagina si apare bara de derulare. */
+table.sr-only { display: block; }
+
+/* Bara de file: sageti la capete, lista tuturor ferestrelor, punctul pentru modificari nesalvate */
+.tabs-row { position: relative; display: flex; flex: none; align-items: center; min-width: 0; }
+.tabs-row > .tabs { flex: 1; min-width: 0; }
+:root[data-tabsplace="top"] .desk > .tabs-row { order: -1; }
+.tab-arrow, .tab-all { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 28px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-soft); font-size: var(--fs-sm); }
+.tab-arrow:hover, .tab-all:hover { background: var(--hover); color: var(--ink); }
+.tab-all { margin-right: 10px; }
+.tab button[role="tab"] { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; }
+.tab button[role="tab"] > span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab svg { flex: none; color: var(--ink-faint); }
+.tab.active svg { color: var(--violet); }
+.tab.side { box-shadow: inset 0 -2px 0 var(--violet); }
+.tab.dragged { opacity: 0.45; }
+.tab-dirty { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--debit); }
+.tab-pin { flex: none; }
+.tab-list { position: absolute; right: 10px; bottom: 100%; z-index: 30; width: 320px; max-width: calc(100vw - 20px); margin-bottom: 6px; padding: 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--sheet); box-shadow: 0 16px 36px -14px rgb(20 20 22 / 0.3); }
+:root[data-tabsplace="top"] .tab-list { top: 100%; bottom: auto; margin: 6px 0 0; }
+.tab-list input { width: 100%; margin-bottom: 6px; }
+.tab-list-rows { display: grid; gap: 2px; max-height: 50vh; overflow: auto; }
+.tab-list-rows button { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: transparent; text-align: left; font-size: var(--fs-md); }
+.tab-list-rows button:hover { background: var(--violet-soft); }
+.tab-list-rows button[aria-current="true"] { font-weight: 600; }
+.tab-list-rows button > span:first-of-type { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown button[aria-current="true"] .item-label { font-weight: 600; }
+/* Doua ferestre alaturi */
+.stage.beside { display: flex; gap: 10px; }
+.stage.beside > .window { flex: 1; min-width: 0; }
+.stage.beside > .window.side { order: 2; }
+.window-bar button.wide { width: auto; padding: 0 10px; font-size: var(--fs-sm); }
+.notice.crowded { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 12px 0; }
+@media (max-width: 900px) { .stage.beside > .window.side { display: none; } }
+.tool { position: relative; }
+.tool-badge { position: absolute; top: 2px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--r-pill); background: var(--warn); color: var(--sheet); font-size: var(--fs-xs); font-style: normal; font-weight: 700; line-height: 16px; text-align: center; }

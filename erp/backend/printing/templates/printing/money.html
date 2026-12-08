@@ -1,0 +1,31 @@
+{% extends "printing/base.html" %}
+{% block content %}
+{% if is_order %}
+<div class="parties">
+  {% include "printing/_party.html" with label=t.payer party=company %}
+  {% include "printing/_party.html" with label=t.beneficiary party=partner %}
+</div>
+{% else %}
+<div class="parties">
+  {% include "printing/_party.html" with label="" party=company %}
+</div>
+{% endif %}
+<div class="facts">
+  {% if partner and not is_order %}
+  <span class="label">{% if is_income %}{{ t.from_partner }}{% else %}{{ t.to_partner }}{% endif %}</span><span>{{ partner.name }}</span>
+  {% endif %}
+  {% if doc.money_account and not is_order %}<span class="label">{{ t.account }}</span><span>{{ doc.money_account.name }}</span>{% endif %}
+  {% if doc.to_money_account %}<span class="label">{{ t.to_account }}</span><span>{{ doc.to_money_account.name }}</span>{% endif %}
+  {% if doc.category %}<span class="label">{{ t.category }}</span><span>{{ doc.category.name }}</span>{% endif %}
+  <span class="label">{{ t.sum }}</span><span class="sum">{{ total }}</span>
+  <span class="label">{{ t.in_words }}</span><span>{{ words }}</span>
+  {% if rate_line %}<span class="label"></span><span>{{ rate_line }}</span>{% endif %}
+  {% if doc.note %}<span class="label">{{ t.basis }}</span><span>{{ doc.note }}</span>{% endif %}
+</div>
+<div class="sign">
+  <div><span>{{ t.director }}</span></div>
+  <div><span>{{ t.accountant }}</span></div>
+  {% if not is_order %}<div><span>{{ t.cashier }}</span></div>{% endif %}
+</div>
+<p class="caption">{{ t.signature }} / {{ t.stamp }}</p>
+{% endblock %}

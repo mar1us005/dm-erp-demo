@@ -1,0 +1,23 @@
+/* Autentificare: un singur card alb pe fundal gri. Logoul apare o data, discret. */
+.login { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; min-height: calc(100 * var(--vh)); padding: 24px 16px; background: var(--page); }
+.login-card {
+  display: flex; flex-direction: column; gap: 18px; width: min(400px, 100%); padding: 40px 36px 36px;
+  border-radius: var(--card-radius); background: var(--sheet); animation: rise 0.5s var(--ease) both;
+}
+.login-card h1 { font-size: var(--fs-3xl); font-weight: 400; letter-spacing: -0.035em; }
+.login-card .muted { margin-top: 6px; font-size: var(--fs-base); }
+.login-card label { font-size: var(--fs-md); color: var(--ink-soft); }
+.login-card input { height: 50px; padding: 0 16px; border-radius: var(--radius); font-size: var(--fs-lg); }
+.login-card button.primary { min-height: 52px; margin-top: 6px; font-size: var(--fs-lg); }
+.password { position: relative; display: block; }
+.password input { padding-right: 52px; }
+/* Edge are propriul buton de afișare a parolei; rămâne doar al nostru, ca să nu apară doi „ochi”. */
+.password input::-ms-reveal, .password input::-ms-clear { display: none; }
+.password .reveal { position: absolute; top: 7px; right: 8px; width: 36px; min-height: 36px; padding: 0; display: grid; place-items: center; border-radius: var(--r-sm); background: transparent; color: var(--ink-soft); }
+.credit { color: var(--ink-soft); font-size: var(--fs-sm); }
+
+.login-logo .logo-d { animation: pop 0.5s 0.1s var(--ease) both; transform-origin: 10px 32px; }
+.login-logo .logo-m1 { animation: pop 0.5s 0.22s var(--ease) both; transform-origin: 40px 50px; }
+.login-logo .logo-m2 { animation: arch 0.6s 0.34s cubic-bezier(0.3, 1.4, 0.5, 1) both; transform-origin: 52px 50px; }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes arch { from { opacity: 0; transform: translateY(10px) scaleY(0.5); } }
