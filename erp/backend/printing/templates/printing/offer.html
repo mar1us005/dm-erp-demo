@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Oferta {{ doc.number }}{% if doc.partner %} {{ doc.partner.name }}{% endif %}</title>
+{% include "printing/_forms_style.html" %}
+<style>
+  .o-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; }
+  .o-brand h1 { margin: 4mm 0 0; font-size: 19pt; line-height: 1.15; font-weight: 700; letter-spacing: -.2pt; }
+  .o-firm { font-size: 8.6pt; line-height: 1.45; text-align: left; min-width: 62mm; background: rgba(255,255,255,.9); }
+  .o-firm .name { font-size: 9.6pt; font-weight: 700; }
+  .o-meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; margin-top: 5mm; }
+  .o-no b { font-size: 12pt; }
+  .o-office { font-size: 8.8pt; font-weight: 700; min-width: 62mm; background: rgba(255,255,255,.9); }
+  table.lines { margin-top: 7mm; }
+  .lines th.special { color: #ff8a8d; }
+  .lines td.special { color: var(--red); font-weight: 700; }
+  .lines td.listed.struck { color: var(--muted); }
+  .lines .qty { width: 13mm; text-align: center; font-weight: 700; }
+  .o-totals { width: 104mm; margin: 5mm 0 0 auto; }
+  .o-total { display: flex; justify-content: space-between; gap: 6mm; padding: 1.4mm 0; }
+  .o-total.grand { font-size: 12.5pt; font-weight: 700; padding-top: 2mm; }
+  .o-total.grand .num { color: var(--red); }
+  .o-sign { margin-top: 14mm; }
+</style>
+</head>
+<body>
+<div class="circuit top"></div><div class="circuit bottom"></div>
+<div class="page">
+{% if is_draft %}<p class="draft">Ciornă — oferta nu este înregistrată</p>{% endif %}
+<header class="o-head">
+  <div class="o-brand">
+    {% if company.logo %}<img class="logo" src="{{ company.logo }}" alt="{{ company.name }}">{% else %}<div class="logo-text">{{ company.name }}</div>{% endif %}
+    <h1>Ofertă Comercială</h1>
+  </div>
+  <div class="o-firm red-line">
+    <div class="name">{{ company.name }}</div>
+    {% if company.fiscal %}Cod fiscal: {{ company.fiscal }}<br>{% endif %}
+    {% if company.address %}Adresa juridică: {{ company.address }}<br>{% endif %}
+    {% if company.vat_code %}Cod TVA: {{ company.vat_code }}<br>{% endif %}
+    {% if company.iban %}Cont de decontare: <b>{{ company.iban }}</b><br>{% endif %}
+    {% if company.bank %}Banca: {{ company.bank }}<br>{% endif %}
+    {% if company_bic %}Codul băncii: {{ company_bic }}{% endif %}
+  </div>
+</header>
+<div class="o-meta">
+  <div class="o-no">Oferta nr. <b>{{ doc.number|default:"—" }}</b><br><span class="muted">{{ long_date }}</span></div>
+  {% if office or doc.company.phone or doc.company.mobile or doc.company.email %}
+  <div class="o-office red-line">
+    {% if office %}Office: {{ office }}<br>{% endif %}
+    {% if doc.company.phone %}tel. {{ doc.company.phone }}{% endif %}{% if doc.company.phone and doc.company.mobile %}, {% endif %}{% if doc.company.mobile %}tel. {{ doc.company.mobile }}{% endif %}{% if doc.company.phone or doc.company.mobile %}<br>{% endif %}
+    {% if doc.company.email %}{{ doc.company.email }}{% endif %}
+  </div>
+  {% endif %}
+</div>
+<table class="lines">
+  <thead>
+    <tr>
+      <th class="code">Cod</th>
+      <th>Produs</th>
+      <th class="num">Preț</th>
+      {% if has_special %}<th class="num special">Preț special</th>{% endif %}
+      <th class="c">Cant.</th>
+      <th class="num">Suma</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td class="code">{{ row.code }}</td>
+      <td>{{ row.name }}</td>
+      <td class="num listed{% if row.differs %} struck{% endif %}">{{ row.listed }}</td>
+      {% if has_special %}<td class="num special">{{ row.special }}</td>{% endif %}
+      <td class="qty">{{ row.qty }}</td>
+      <td class="num">{{ row.amount }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="o-totals panel red-line">
+  {% if has_special %}
+  <div class="o-total"><span>Total preț (inclusiv TVA)</span><span class="num">{{ total_list }}</span></div>
+  <div class="o-total grand"><span>Total preț special (inclusiv TVA)</span><span class="num">{{ total }}</span></div>
+  {% else %}
+  <div class="o-total grand"><span>Total (inclusiv TVA)</span><span class="num">{{ total }}</span></div>
+  {% endif %}
+</div>
+{% if doc.note %}<p class="note">{{ doc.note }}</p>{% endif %}
+<p class="o-sign">Semnătura <span class="signline"></span> {{ company.director }}</p>
+{% if company.footer %}<div class="doc-footer">{{ company.footer }}</div>{% endif %}
+</div>
+</body>
+</html>

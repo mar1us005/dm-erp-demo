@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=9.0.3,<10
+pytest-django>=4.11,<5
+ruff==0.8.4

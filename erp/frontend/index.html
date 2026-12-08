@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DM</title>
+    <link rel="icon" type="image/svg+xml" href="/dm.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      /* Daca aplicatia nu porneste (browser prea vechi, fisier neincarcat), ecranul spune de ce, in loc sa ramana alb.
+         Cand serverul nu raspunde (retea cazuta), ecranul o spune si reincarca singur pagina cand revine legatura. */
+      (function () {
+        var problems = [];
+        var watching = false;
+        function reachable(done) {
+          var request = new XMLHttpRequest();
+          request.open("HEAD", "/static/dm.svg?t=" + Date.now(), true);
+          request.onload = function () { done(request.status > 0 && request.status < 500); };
+          request.onerror = function () { done(false); };
+          request.send();
+        }
+        function watch() {
+          if (watching) return;
+          watching = true;
+          setInterval(function () { reachable(function (ok) { if (ok) window.location.reload(); }); }, 4000);
+        }
+        function show() {
+          var root = document.getElementById("root");
+          if (!root || root.firstChild) return;
+          reachable(function (ok) { if (!root.firstChild) render(root, ok); });
+        }
+        function render(root, ok) {
+          var box = document.createElement("div");
+          box.style.cssText = "font:16px/1.5 sans-serif;padding:20px;color:#222;background:#fff;word-break:break-word";
+          var lines = ok
+            ? ["DM nu a pornit pe acest dispozitiv.", "Actualizeaza Chrome din Play Store sau arata acest ecran administratorului.", ""]
+            : ["DM nu ajunge la server: reteaua sau serverul nu raspund acum.", "Pagina se reincarca singura cand revine legatura.", ""];
+          if (!ok) watch();
+          lines = lines.concat(problems.slice(0, 3), ["", navigator.userAgent]);
+          for (var i = 0; i < lines.length; i++) {
+            var p = document.createElement("p");
+            p.style.margin = "0 0 6px";
+            p.textContent = lines[i];
+            box.appendChild(p);
+          }
+          root.appendChild(box);
+        }
+        window.addEventListener("error", function (event) {
+          var source = event.target && event.target.src ? "Nu s-a incarcat: " + event.target.src : event.message;
+          if (source) problems.push(String(source));
+          setTimeout(show, 300);
+        }, true);
+        setTimeout(show, 8000);
+      })();
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

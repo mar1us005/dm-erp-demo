@@ -1,0 +1,15 @@
+line-length = 140
+extend-exclude = ["migrations", "staticfiles"]
+
+[lint]
+# C901: complexitatea unei functii. Pragul e cea mai complicata functie de azi (16: api/views/users.user_detail, bank _rule_from):
+# codul nou nu are voie sa fie mai incalcit; cand una din cele mari se simplifica, pragul coboara.
+# B: greseli tipice (variabila de bucla in functii, argumente implicite mutabile...).
+select = ["E", "F", "I", "C901", "B"]
+
+[lint.mccabe]
+max-complexity = 16
+
+[lint.per-file-ignores]
+"tests/*" = ["E501"]
+"printing/labels.py" = ["E501"]

@@ -1,0 +1,56 @@
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); grid-template-rows: 150px minmax(0, 1fr); }
+  .split aside { border-right: 0; border-bottom: 1px solid var(--line); }
+  .doc-head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .client-panel { height: auto; min-height: 0; overflow-y: visible; }
+  .doc-head .grid .span-2 { grid-column: 1 / -1; }
+  .document { padding: 12px; overflow-y: auto; }
+  .doc-body { flex: none; min-height: 260px; }
+  .lines-area { flex-direction: column; }
+  .lines-area > .scroll { min-height: 180px; }
+  .serial-panel { width: auto; }
+  .tools input:not(.date-input), .tools select, label.row input { width: 100%; }
+  .tools { align-items: stretch; }
+}
+@media (max-width: 900px) {
+  .company, .statusbar span:not(.sync):not(.hint) { display: none; }
+  .session .account span + * { display: none; }
+  .menus { margin: 0; }
+  .dropdown { position: fixed; left: 8px; right: 8px; }
+  .day-labels span:nth-child(even) { visibility: hidden; }
+  .home-head h1 { font-size: var(--fs-3xl); }
+}
+@media (max-width: 400px) {
+  .home-actions { width: 100%; }
+  .home-actions button { flex: 1; }
+  .home-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Lista de nomenclator ramane vizibila si in ferestre inguste: instrumentele nu o mai strivesc. */
+.directory-list { flex: 1 1 auto; min-height: 220px; }
+@media (max-width: 1099px) {
+  .split .content { overflow-y: auto; }
+}
+@media (max-width: 760px) {
+  .split { grid-template-rows: 120px minmax(0, 1fr); }
+}
+
+/* Telefon: pagina de start si ferestrele incap pe latime; barele se deruleaza pe orizontala, pagina nu. */
+@media (max-width: 760px) {
+  .home { grid-template-columns: minmax(0, 1fr); }
+  .home > * { min-width: 0; }
+  .home-head h1 { font-size: var(--fs-2xl); }
+  .home-actions { flex-wrap: wrap; width: 100%; }
+  .home-actions button { flex: 1 1 auto; justify-content: center; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-cards, .home-cards:has(.chart) { grid-template-columns: minmax(0, 1fr); }
+  .home-cards .chart { grid-column: auto; }
+  .quickbar { overflow-x: auto; scrollbar-width: none; }
+  .statusbar .hint { display: none; }
+  .tools { flex-wrap: wrap; }
+  .content.full .scroll { overflow-x: auto; }
+  .date-field .date-input { width: 118px; }
+}
+/* Pe telefon, capul cartonaselor de pe pagina de start are loc doar pentru titlu si buton; nota mica se ascunde. */
+@media (max-width: 760px) { .home .card-head > .muted { display: none; } }

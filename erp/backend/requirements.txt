@@ -1,0 +1,13 @@
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4
+dj-database-url>=2.3,<4
+psycopg[binary]>=3.2,<4
+whitenoise>=6.9,<7
+gunicorn>=23,<24; sys_platform != "win32"
+waitress>=3,<4; sys_platform == "win32"
+pywin32>=308; sys_platform == "win32"
+defusedxml>=0.7,<1
+cryptography>=50,<51
+qrcode>=8,<9
+xlrd>=2,<3
+openpyxl>=3.1,<4

@@ -1,0 +1,159 @@
+/* Numaratoarea de inventar pe scaner. Gandita pentru un ecran mic de Android (4-5 inci): o coloana, butoane mari,
+   text mare, nimic de nimerit cu precizie. */
+.scan-shell { display: flex; flex-direction: column; min-height: calc(100 * var(--vh, 1vh)); background: var(--paper, var(--sheet-soft)); }
+.scan-nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; padding: 8px 10px; background: var(--sheet); border-bottom: 1px solid var(--line-strong); }
+.scan-nav { overflow-x: auto; }
+.scan-nav button { flex: none; min-height: 40px; padding: 0 11px; background: transparent; font-size: var(--fs-base); }
+.scan-nav button.active { background: var(--strong); color: var(--on-strong); }
+.scan-nav .spacer { flex: 1; min-width: 0; }
+.scan-shell > main { flex: 1; min-height: 0; }
+.scan-shell .scan-queue { height: auto; }
+
+section.count { display: grid; align-content: start; gap: 12px; width: 100%; max-width: 560px; margin: 0 auto; padding: 12px 12px 28px; font-size: var(--fs-lg); }
+.count-window { height: 100%; overflow: auto; }
+.count-window .count-hint { max-width: 560px; margin: 0 auto; padding: 0 12px 20px; font-size: var(--fs-md); }
+.count-head { display: flex; align-items: center; gap: 10px; }
+.count-head h1 { margin: 0; font-size: var(--fs-xl); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.count-head p { margin: 2px 0 0; font-size: var(--fs-md); }
+.count-head .back { flex: none; width: 46px; min-height: 46px; padding: 0; border-radius: 50%; font-size: var(--fs-2xl); line-height: 1; }
+.count h2 { margin: 4px 0 0; font-size: var(--fs-md); font-weight: 500; color: var(--ink-soft); }
+.count button.big { width: 100%; min-height: 56px; font-size: var(--fs-lg); font-weight: 500; border-radius: var(--radius); }
+.count-card { display: grid; gap: 12px; padding: 14px; border-radius: var(--radius); background: var(--sheet); border: 1px solid var(--line-strong); }
+.count-card input, .count-card select, .count-card textarea { font-size: var(--fs-lg); }
+.count-card input, .count-card select { height: 50px; }
+.count-sheet { position: sticky; bottom: 8px; box-shadow: 0 12px 40px rgba(20, 20, 22, 0.18); }
+
+.count-scan { display: flex; gap: 8px; }
+.count-scan input { flex: 1; min-width: 0; height: 56px; padding: 0 14px; border: 2px solid var(--violet); border-radius: var(--radius); background: var(--sheet); font-size: var(--fs-xl); }
+.count-scan button { flex: none; min-width: 56px; min-height: 56px; border-radius: var(--radius); font-size: var(--fs-xl); }
+.count-scan button[aria-pressed="true"] { background: var(--violet-soft); color: var(--violet-ink); }
+
+.count-total { margin: 0; padding: 10px 14px; border-radius: var(--radius); background: var(--sheet); font-size: var(--fs-xl); }
+.count-total strong { font-size: var(--fs-3xl); font-weight: 600; font-variant-numeric: tabular-nums; }
+.count-total.is-done { background: var(--credit-soft); color: var(--credit); }
+.count-error, .count-ok, .count-note { margin: 0; padding: 12px 14px; border-radius: var(--radius); font-size: var(--fs-lg); font-weight: 500; }
+.count-error { background: var(--debit-soft); color: var(--debit); }
+.count-ok { background: var(--credit-soft); color: var(--credit); }
+.count-note { background: var(--warn-soft); color: var(--warn); }
+
+.count-list, .count-serials, .count-notes { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.count-list li button { display: grid; gap: 2px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: var(--radius); background: var(--sheet); border: 1px solid var(--line); text-align: left; white-space: normal; }
+.count-list li button strong { font-size: var(--fs-lg); font-weight: 500; overflow-wrap: anywhere; }
+.count-list li button span { font-size: var(--fs-md); color: var(--ink-soft); }
+.count-list li button.p-done { border-color: var(--credit); }
+.count-tag { justify-self: start; padding: 2px 9px; border-radius: var(--r-pill); background: var(--hover); font-size: var(--fs-sm) !important; font-weight: 500; }
+.count-tag.t-done { background: var(--credit-soft); color: var(--credit) !important; }
+.count-tag.t-counting { background: var(--violet-soft); color: var(--violet-ink) !important; }
+
+.count-serials li { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 6px 4px 14px; border-radius: var(--radius); background: var(--sheet); }
+.count-serials .sn, .count-notes .sn { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: var(--fs-lg); overflow-wrap: anywhere; }
+.count-serials .sn { flex: 1; }
+.count-serials .muted { font-size: var(--fs-sm); white-space: nowrap; }
+.count-serials button { flex: none; width: 44px; min-height: 44px; padding: 0; border-radius: 50%; font-size: var(--fs-xl); }
+.count-serials button.del { color: var(--debit); }
+.count-notes li { padding: 10px 14px; border-radius: var(--radius); background: var(--sheet); }
+.count-notes p { margin: 0; overflow-wrap: anywhere; }
+.count-notes p.muted { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; font-size: var(--fs-md); }
+.count-notes img { display: block; width: 100%; margin-top: 8px; border-radius: var(--radius); }
+.count-tools { display: grid; gap: 8px; }
+.count-tools button { min-height: 48px; border-radius: var(--radius); font-size: var(--fs-lg); }
+.count-tools .danger-text { color: var(--debit); }
+.count-admin { display: grid; gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line-strong); }
+.count-photo { display: flex; align-items: center; justify-content: center; min-height: 50px; border: 1px dashed var(--line-strong); border-radius: var(--radius); font-size: var(--fs-lg); color: var(--ink); cursor: pointer; }
+.count-photo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+/* Cele doua file ale unei inventarieri si nomenclatorul pe grupe. */
+.count-tabs { display: flex; gap: 6px; padding: 4px; border-radius: var(--radius); background: var(--hover); }
+.count-tabs button { flex: 1; min-height: 44px; border-radius: var(--radius); background: transparent; font-size: var(--fs-lg); font-weight: 500; }
+.count-tabs button[aria-selected="true"] { background: var(--sheet); box-shadow: 0 1px 3px rgba(20, 20, 22, 0.12); }
+.count-tabs b { margin-left: 4px; padding: 1px 8px; border-radius: var(--r-pill); background: var(--violet-soft); color: var(--violet-ink); font-size: var(--fs-md); font-weight: 600; font-variant-numeric: tabular-nums; }
+.count-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: var(--fs-base); color: var(--ink-soft); }
+.count-crumbs button { min-height: 34px; padding: 0 8px; border-radius: var(--r-sm); background: transparent; font-size: var(--fs-base); color: var(--violet-ink); }
+.count-crumbs button:disabled { color: var(--ink); font-weight: 600; opacity: 1; }
+.count-browse { display: grid; gap: 6px; align-content: start; }
+.count-groups { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.count-groups button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 50px; padding: 8px 14px; border-radius: var(--radius); background: var(--hover); border: 1px solid transparent; text-align: left; white-space: normal; }
+.count-groups button strong { font-size: var(--fs-lg); font-weight: 500; overflow-wrap: anywhere; }
+.count-groups button span { flex: none; font-size: var(--fs-sm); color: var(--ink-soft); }
+.count-groups button.up { background: transparent; border-color: var(--line); }
+.count-list li button.is-active { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+.count-error .link, .count-notes .link { margin-left: 8px; }
+.count-pane[hidden] { display: none; }
+
+/* Fereastra lata de pe calculator: nomenclatorul in stanga (grupe si produse alaturi), produsul deschis in dreapta. */
+.count-app.is-wide { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(360px, 1fr); height: 100%; }
+.count-app.is-wide .count-pane { min-height: 0; overflow: auto; }
+.count-app.is-wide .count-pane + .count-pane { border-left: 1px solid var(--line-strong); }
+.count-app.is-wide section.count { max-width: none; margin: 0; padding: 14px 16px 24px; font-size: var(--fs-base); }
+.count-app.is-wide .count-fill .count-browse { grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); gap: 12px; }
+.count-app.is-wide .count-fill .count-browse > :only-child { grid-column: 1 / -1; }
+.count-app.is-wide .count-list li button { min-height: 48px; padding: 7px 12px; border-radius: var(--radius); }
+.count-app.is-wide .count-groups button { min-height: 40px; border-radius: var(--radius); }
+.count-app.is-wide .count button.big { width: auto; min-height: 44px; padding: 0 18px; font-size: var(--fs-lg); border-radius: var(--radius); justify-self: start; }
+.count-app.is-wide .count-scan input { height: 46px; font-size: var(--fs-lg); border-radius: var(--radius); }
+.count-app.is-wide .count-scan button { min-width: 46px; min-height: 46px; border-radius: var(--radius); }
+.count-app.is-wide .count-tabs { justify-self: start; }
+.count-app.is-wide .count-tabs button { min-height: 36px; padding: 0 18px; }
+.count-app.is-wide .count-head .back { width: 38px; min-height: 38px; font-size: var(--fs-xl); }
+.count-app.is-wide .count-admin, .count-app.is-wide .count-tools { display: flex; flex-wrap: wrap; }
+.count-empty { display: grid; place-items: center; padding: 24px; text-align: center; }
+
+/* Scanerul mic (4 inci, 800x480: cam 320 de puncte latime): totul mai strans, ca sa incapa mai multe randuri. */
+@media (max-width: 400px) {
+  .scan-nav { padding: 4px 6px; gap: 4px; }
+  .scan-nav button { min-height: 36px; padding: 0 9px; font-size: var(--fs-md); }
+  section.count { gap: 8px; padding: 8px 8px 20px; font-size: var(--fs-lg); }
+  .count-head { gap: 8px; }
+  .count-head h1 { font-size: var(--fs-lg); line-height: 1.2; }
+  .count-head p { margin-top: 0; font-size: var(--fs-sm); }
+  .count-head .back { width: 40px; min-height: 40px; font-size: var(--fs-2xl); }
+  .count button.big { min-height: 48px; font-size: var(--fs-lg); border-radius: var(--radius); }
+  .count-tabs { padding: 3px; border-radius: var(--radius); }
+  .count-tabs button { min-height: 38px; font-size: var(--fs-base); border-radius: var(--radius); }
+  .count-scan { gap: 6px; }
+  .count-scan input { height: 46px; padding: 0 12px; font-size: var(--fs-lg); border-radius: var(--radius); }
+  .count-scan button { min-width: 46px; min-height: 46px; border-radius: var(--radius); }
+  .count-total { padding: 4px 12px; font-size: var(--fs-lg); border-radius: var(--radius); }
+  .count-total strong { font-size: var(--fs-2xl); }
+  .count-error, .count-ok, .count-note { padding: 8px 12px; font-size: var(--fs-base); border-radius: var(--radius); }
+  .count-crumbs, .count-crumbs button { font-size: var(--fs-md); }
+  .count-crumbs button { min-height: 30px; padding: 0 6px; }
+  .count-list, .count-groups, .count-serials, .count-notes, .count-browse { gap: 4px; }
+  .count-list li button { min-height: 50px; padding: 6px 10px; border-radius: var(--radius); gap: 1px; }
+  .count-list li button strong { font-size: var(--fs-base); line-height: 1.25; }
+  .count-list li button span { font-size: var(--fs-sm); }
+  .count-list li button.count-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
+  .count-list li button.count-row strong { grid-column: 1 / -1; }
+  .count-tag { justify-self: end; font-size: var(--fs-xs) !important; padding: 1px 7px; }
+  .count-groups button { min-height: 44px; padding: 6px 10px; border-radius: var(--radius); }
+  .count-groups button strong { font-size: var(--fs-base); }
+  .count-serials li { min-height: 44px; padding: 2px 2px 2px 10px; border-radius: var(--radius); gap: 4px; }
+  .count-serials .sn, .count-notes .sn { font-size: var(--fs-base); }
+  .count-serials .muted { font-size: var(--fs-xs); }
+  .count-serials button { width: 40px; min-height: 40px; }
+  .count-tools { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .count-tools button { min-height: 44px; padding: 4px 8px; font-size: var(--fs-md); border-radius: var(--radius); white-space: normal; line-height: 1.2; }
+  .count-card { gap: 8px; padding: 10px; border-radius: var(--radius); }
+  .count-card input, .count-card select { height: 44px; }
+}
+
+/* Avertizare: seria scanata nu seamana cu prima de la produs. Omul hotaraste daca intra. */
+.count-warn { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--radius); background: var(--warn-soft); color: var(--warn); font-size: var(--fs-lg); font-weight: 500; }
+.count-warn p { margin: 0; overflow-wrap: anywhere; }
+.count-warn .sn { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.count-warn button.big { min-height: 46px; background: var(--sheet); color: var(--ink); }
+@media (max-width: 400px) { .count-warn { padding: 8px 12px; font-size: var(--fs-base); border-radius: var(--radius); } }
+
+/* Jurnalul numaratorii: cine ce a facut si cand. */
+.count-log { width: 100%; border-collapse: collapse; background: var(--sheet); border-radius: var(--radius); font-size: var(--fs-md); }
+.count-log th { padding: 8px 10px; text-align: left; font-size: var(--fs-sm); font-weight: 500; color: var(--ink-soft); border-bottom: 1px solid var(--line-strong); }
+.count-log td { padding: 7px 10px; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.count-log td:first-child { white-space: nowrap; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.count-log tr:last-child td { border-bottom: 0; }
+@media (max-width: 400px) {
+  .count-tabs button { padding: 0 6px; }
+  .count-log { font-size: var(--fs-sm); }
+  .count-log th, .count-log td { padding: 6px; }
+  .count-log th:nth-child(2), .count-log td:nth-child(2) { display: none; }
+}
+.count-admin .danger-text { color: var(--debit); }

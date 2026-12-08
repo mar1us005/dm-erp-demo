@@ -1,0 +1,27 @@
+# Setari locale ale uneltelor
+.vscode/
+.idea/
+
+# Sistem
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Secrete: nu se pun niciodata in depozit
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.key
+dev-credentials.txt
+Tn.ini
+
+# Date reale: baze, copii de siguranta, pachete
+*.sqlite3
+*.dbf
+*.DBF
+*.zip
+*.gz
+*.bak

@@ -1,0 +1,64 @@
+{% extends "printing/base.html" %}
+{% block content %}
+{% if doc.doc_type == "transfer" %}
+<div class="parties">
+  <section class="party"><h2>{{ t.from_warehouse }}</h2><strong>{{ doc.warehouse.name }}</strong></section>
+  <section class="party"><h2>{{ t.to_warehouse }}</h2><strong>{{ doc.to_warehouse.name }}</strong></section>
+</div>
+{% elif is_inventory %}
+<div class="parties">
+  {% include "printing/_party.html" with label="" party=company %}
+  <section class="party"><h2>{{ t.warehouse }}</h2><strong>{{ doc.warehouse.name }}</strong>{% if doc.category %}<p>{{ t.category }}: {{ doc.category.name }}</p>{% endif %}</section>
+</div>
+{% else %}
+<div class="parties">
+  {% include "printing/_party.html" with label=t.seller party=seller %}
+  {% include "printing/_party.html" with label=t.buyer party=buyer %}
+</div>
+{% if doc.warehouse %}<p>{{ t.warehouse }}: {{ doc.warehouse.name }}</p>{% endif %}
+{% endif %}
+{% if due_date %}<p>{{ t.valid_until }}: {{ due_date }}</p>{% endif %}
+<table>
+  <thead>
+    <tr>
+      <th>{{ t.number }}</th><th>{{ t.code }}</th><th>{{ t.product }}</th><th>{{ t.unit }}</th>{% if is_inventory %}<th class="num">{{ t.book }}</th><th class="num">{{ t.counted }}</th><th class="num">{{ t.difference }}</th><th class="num">{{ t.difference_value }}</th>{% else %}<th class="num">{{ t.qty }}</th>{% endif %}
+      {% if shows_prices %}<th class="num">{{ t.price }}</th><th class="num">{{ t.amount }}</th><th class="num">{{ t.vat_rate }}</th><th class="num">{{ t.vat }}</th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.index }}</td><td>{{ row.code }}</td>
+      <td>{{ row.name }}{% if row.serials %}<div class="serials">{{ t.serials }}: {{ row.serials }}</div>{% endif %}</td>
+      <td>{{ row.unit }}</td>
+      {% if is_inventory %}<td class="num">{{ row.book }}</td><td class="num">{{ row.qty }}</td><td class="num">{{ row.difference }}</td><td class="num">{{ row.difference_value }}</td>{% else %}<td class="num">{{ row.qty }}</td>{% endif %}
+      {% if shows_prices %}<td class="num">{{ row.price }}</td><td class="num">{{ row.amount }}</td><td class="num">{{ row.vat_rate }}</td><td class="num">{{ row.vat }}</td>{% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if shows_prices %}
+<div class="totals">
+  <div><span>{{ t.without_vat }}</span><span>{{ without_vat }}</span></div>
+  {% for group in vat_groups %}<div><span>{{ t.vat_at }} {{ group.rate }}%</span><span>{{ group.value }}</span></div>{% endfor %}
+  <div class="grand"><span>{{ t.total }}</span><span>{{ total }}</span></div>
+</div>
+<p class="words">{{ t.in_words }}: <strong>{{ words }}</strong></p>
+{% if rate_line %}<p class="words">{{ rate_line }}</p>{% endif %}
+{% endif %}
+{% if is_inventory %}
+<div class="totals"><div class="grand"><span>{{ t.difference }}</span><span>{{ difference_total }}</span></div></div>
+{% endif %}
+{% if doc.note %}<p>{{ t.note }}: {{ doc.note }}</p>{% endif %}
+<div class="sign">
+  {% if is_inventory %}
+  <div><span>{{ t.commission }}</span></div>
+  <div><span>{{ t.commission }}</span></div>
+  <div><span>{{ t.commission }}</span></div>
+  {% else %}
+  <div><span>{{ t.released }}</span></div>
+  <div><span>{{ t.received }}</span></div>
+  {% endif %}
+</div>
+<p class="caption">{{ t.signature }} / {{ t.stamp }}</p>
+{% endblock %}

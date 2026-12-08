@@ -1,0 +1,8 @@
+.tools .file-button { display: inline-flex; flex-direction: row; align-items: center; min-height: 38px; padding: 6px 14px; border: 0; border-radius: var(--r-pill); background: var(--hover); color: var(--ink); font-size: inherit; white-space: nowrap; cursor: pointer; }
+.tools .file-button:hover { background: var(--strong-hover); color: var(--on-strong); }
+.file-button:focus-within { outline: 2px solid var(--stamp); outline-offset: 1px; }
+.file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.sync-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.sync-counts p { margin: 0; padding: 14px 16px; border-radius: var(--radius); background: var(--sheet-soft); }
+.sync-counts strong { display: block; font-size: 1.9rem; font-weight: 300; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .sync-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,0 +1,10 @@
+<section class="party">
+  <h2>{{ label }}</h2>
+  <strong>{{ party.name }}</strong>
+  {% if party.fiscal %}<p>{{ t.fiscal }}: {{ party.fiscal }}</p>{% endif %}
+  {% if party.vat_code %}<p>{{ t.vat_code }}: {{ party.vat_code }}</p>{% endif %}
+  {% if party.address %}<p>{{ t.address }}: {{ party.address }}</p>{% endif %}
+  {% if party.postal %}<p>{{ t.postal }}: {{ party.postal }}</p>{% endif %}
+  {% if party.iban %}<p>{{ t.iban }}: {{ party.iban }}{% if party.bank %}, {{ t.bank }}: {{ party.bank }}{% endif %}</p>{% endif %}
+  {% if party.is_company %}{% if party.phone %}<p>{{ t.phone }}: {{ party.phone }}</p>{% endif %}{% if party.email %}<p>{{ t.email }}: {{ party.email }}</p>{% endif %}{% endif %}
+</section>
