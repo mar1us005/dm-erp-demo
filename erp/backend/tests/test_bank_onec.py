@@ -128,7 +128,7 @@ def test_maib_pull_starts_after_the_last_1c_day(company, setup):
 def test_journal_shows_what_is_in_1c(company, setup):
     onec_bank.read(company, FakeOneC([{"date": "2026-11-02", "number": "V7", "account_code": "1", "bank_account": "242.1", "posted": True,
                                        "rows": [{"corr": "221.1", "subconto": {}, "in": 500.0, "out": 5.0, "in_lei": 500.0, "out_lei": 5.0,
-                                                 "comment": "", "number": "15"}]}]))
+                                                 "comment": "", "number": "15"}]}]), date(2026, 11, 1), date(2026, 11, 3))
     [row] = bank_journal.journal()
     assert (row["onec_doc"], row["onec_in"], row["onec_closing"], row["onec_match"], row["in1c"]) == ("V7", Decimal("500.00"), Decimal("1495.00"), True, 1)
 
